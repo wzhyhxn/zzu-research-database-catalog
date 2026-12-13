@@ -1,0 +1,1 @@
+{"source_id":"ext-world-bank-wdi","checked_on":"2026-12-08","status":"passed","type":"public_sample","url":"https://api.worldbank.org/v2/country/CHN/indicator/NY.GDP.MKTP.CD?date=2019:2023&format=json","evidence":"公开响应包含中国名义 GDP（现价美元）2019–2023 年 5 个非空观测。","sample":{"series":"NY.GDP.MKTP.CD","country":"CHN","min_date":"2019","max_date":"2023","observations_non_null":5}}

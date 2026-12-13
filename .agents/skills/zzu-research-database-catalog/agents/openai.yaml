@@ -1,0 +1,4 @@
+interface:
+  display_name: "郑州大学研究数据库目录"
+  short_description: "离线检索郑州大学图书馆数据库与公开数据源，提供馆方入口、CARSI/VPN 建议与可选 API/MCP 工具"
+  default_prompt: "使用 $zzu-research-database-catalog 为我的研究筛选郑州大学可用数据库、官方数据源、校外访问方式及待核验字段。"

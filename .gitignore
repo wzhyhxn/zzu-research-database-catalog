@@ -1,0 +1,24 @@
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local private data, raw scrape dumps, exports, credentials & SQLite indexes
+*.sqlite
+*.sqlite3
+*.csv
+*.har
+.env
+.env.*
+local-data/
+private-data/
+scratch/
+pipeline/raw/
+pipeline/output/
+
+# Editor & OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

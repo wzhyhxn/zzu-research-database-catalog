@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.1",
+  "institution": "zzu",
+  "institution_name": "郑州大学图书馆",
+  "library_code": "051002",
+  "snapshot_mode": "live_portal_snapshot",
+  "checked_on": "2026-12-13",
+  "catalog_source_url": "https://resourcelib.zzu.edu.cn/databaseList",
+  "library_home_url": "https://library.zzu.edu.cn/",
+  "off_campus_guide": "校外访问支持学校 VPN（综合服务门户/EasyConnect）及 CARSI 联邦认证（https://ds.carsi.edu.cn/）。",
+  "allowed_url_prefixes": [
+    "https://resourcelib.zzu.edu.cn/",
+    "https://library.zzu.edu.cn/",
+    "https://lib.zzu.edu.cn/"
+  ],
+  "catalog_status_means": "官网 MetaERSP 数据库导航标注的资源状态。校内/VPN/CARSI 用户的登录、字段与批量导出权限尚未实测。",
+  "counts": {
+    "library": 200,
+    "external": 14,
+    "projects": 5,
+    "requirements": 11,
+    "matches": 51,
+    "public_checks": 1
+  }
+}

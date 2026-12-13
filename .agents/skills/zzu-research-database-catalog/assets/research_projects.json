@@ -1,0 +1,858 @@
+[
+  {
+    "id": "chemistry-materials-literature-properties",
+    "title": "化学、材料与药学文献及物性表征检索",
+    "scope": "面向郑州大学双一流优势学科（化学、材料科学与工程、药学与化工），规划分子结构、反应路线、XRD 晶体表征与高水平全文检索。",
+    "requirements": [
+      {
+        "id": "chemical-structure-reactions",
+        "label": "化合物结构、CAS 号、反应路线与晶体物相",
+        "needed": "化合物名称、CAS RN、SMILES/InChI、反应底物与产物、XRD 衍射卡片号、产率/条件、原始文献或专利号。",
+        "sources": [
+          {
+            "id": "zzu-DB_5851bcd50daec69ec0a5a866f6423854",
+            "match_hint": "scifinder",
+            "rank": 1,
+            "fit": "listed_module",
+            "evidence": "郑州大学数据库导航正式列示 CAS SciFinder Discovery Platform（Academic），覆盖化学物质、反应、文献与专利检索。",
+            "checks": [
+              "确认已使用郑州大学校园邮箱注册 SciFinder 机构个人账号。",
+              "先抽查 2–3 个已知 CAS 号或反应，核对检索条件与导出条数限制。"
+            ],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_5851bcd50daec69ec0a5a866f6423854"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_b06abbb24a5dcf2b5a93707905210e54",
+            "match_hint": "icdd",
+            "rank": 2,
+            "fit": "listed_module",
+            "evidence": "郑州大学馆藏列示 ICDD-PDF 数据库和 JADE 分析工具（校内远程应用入口），专用于材料 XRD 粉末衍射与物相分析。",
+            "checks": [
+              "核实校内网或 VPN 环境下 RDWeb 远程应用客户端连接方式及当前 PDF 卡片版本年份。"
+            ],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_b06abbb24a5dcf2b5a93707905210e54"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_13dd6ec441a2d616cda3e613fd7c587a",
+            "match_hint": "pubchem",
+            "rank": 3,
+            "fit": "official_public",
+            "evidence": "馆网免费库及 NCBI PubChem 公开提供化合物结构、SMILES/InChI、理化属性与生物活性，并开放 PUG-REST API。",
+            "checks": ["用已知化合物 CID/SMILES 核对返回理化属性单位与文献溯源字段。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_13dd6ec441a2d616cda3e613fd7c587a", "https://pubchem.ncbi.nlm.nih.gov/"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_c223e05f1658fdadb15549fc8dd17f09",
+            "rank": 4,
+            "fit": "official_public",
+            "evidence": "郑州大学免费库列示 RSC 运营的 ChemSpider，可补充化合物结构与名称交叉查询。",
+            "checks": ["与 PubChem/SciFinder 交叉核对异构体及同义词映射。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_c223e05f1658fdadb15549fc8dd17f09"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chemistry-materials-fulltext",
+        "label": "化学与材料高水平外文全文期刊与引文",
+        "needed": "题名、作者、DOI、期刊名、出版年、全文 PDF/XML 及补充材料（SI）获取权限。",
+        "sources": [
+          {
+            "id": "zzu-DB_4ac42c110e00454385df92bc9fda3dc5",
+            "match_hint": "acs",
+            "rank": 1,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 ACS（美国化学学会）电子期刊，覆盖 JACS、ACS Nano 等化学材料核心期刊。",
+            "checks": ["核实目标期刊订阅回溯年限及补充材料（Supporting Information）下载权限。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_4ac42c110e00454385df92bc9fda3dc5"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_ee3ff9804b323e73ae8831cbb998e6d6",
+            "match_hint": "rsc",
+            "rank": 2,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 RSC Journals（英国皇家化学学会），覆盖 Chem. Soc. Rev.、Energy & Environ. Sci. 等核心期刊。",
+            "checks": ["核对目标期刊年份覆盖及 CARSI 校外登录跳转是否顺畅。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_ee3ff9804b323e73ae8831cbb998e6d6"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_fb68d16e7e554983bf60e186f9e92295",
+            "match_hint": "sciencedirect",
+            "rank": 3,
+            "fit": "platform_coverage",
+            "evidence": "郑州大学订购 Elsevier ScienceDirect，覆盖化学、材料、化工与能源核心全文期刊。",
+            "checks": ["按目标期刊 ISSN 核对机构绿标全文权限与回溯年份。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_fb68d16e7e554983bf60e186f9e92295"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_631aed305895402c820f8ef688757b8b",
+            "match_hint": "wiley",
+            "rank": 4,
+            "fit": "platform_coverage",
+            "evidence": "Wiley Online Library 收录 Angewandte Chemie、Advanced Materials 系列等化学材料旗舰期刊。",
+            "checks": ["核实目标期刊的订阅年份和补充材料权限。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_631aed305895402c820f8ef688757b8b"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_46ce3e670c6b44e74a5131eac84fd7f0",
+            "match_hint": "wos",
+            "rank": 5,
+            "fit": "listed_module",
+            "evidence": "郑州大学 Web of Science 明确列出 SCIE、SSCI、A&HCI、CPCI、CSCD、INSPEC、MEDLINE、InCites、JCR、ESI。",
+            "checks": ["记录检索式、子库选择与单次导出题录上限；必要时配合 Scopus 交叉查全。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_46ce3e670c6b44e74a5131eac84fd7f0"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_36fc6da1b3f8452da1a92cfdc214f279",
+            "match_hint": "scopus",
+            "rank": 6,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 Scopus 文摘与引文库，与 WOS 互补且提供官方 Scopus API / pybliometrics 路线。",
+            "checks": ["核实校园 IP 或 InstToken 下的导出字段与配额限制。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_36fc6da1b3f8452da1a92cfdc214f279"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "区分物质/反应查新（SciFinder）、XRD 晶体表征（ICDD-PDF/JADE）与开放物性批量提取（PubChem PUG-REST）。",
+      "严禁使用自动化爬虫抓取商业数据库全文或 SciFinder 网页。"
+    ],
+    "notes": [
+      "预印本与开放化学文献可补充馆网收录的 ChemRxiv、CCS Chemistry（中国化学会期刊）及 X-MOL。"
+    ]
+  },
+  {
+    "id": "clinical-medicine-public-health",
+    "title": "临床医学、生命科学与公共卫生循证检索",
+    "scope": "面向郑州大学临床医学、基础医学与公共卫生研究，规划系统评价检索、顶刊全文获取、临床试验注册核查与中文医药文献补全。",
+    "requirements": [
+      {
+        "id": "biomedical-literature-search",
+        "label": "生物医学与公卫外文题录及权威医学全文",
+        "needed": "PMID、DOI、题名、作者、MeSH 主题词、发表年、摘要、研究类型与全文获取入口。",
+        "sources": [
+          {
+            "id": "zzu-DB_ec8abe5df6c11de5dffdf297e3af9444",
+            "match_hint": "pubmed_local",
+            "rank": 1,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式列示 PubMed 本地检索系统，便于校内稳定检索并与馆藏全文挂接。",
+            "checks": ["核实本地系统更新滞后期，与官方 NCBI PubMed 抽样比对最新收录日期。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_ec8abe5df6c11de5dffdf297e3af9444"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_d9321e0fb4aa44dd82ef88701c86d08e",
+            "match_hint": "pubmed_public",
+            "rank": 2,
+            "fit": "official_public",
+            "evidence": "馆网免费库及 NCBI PubMed 官网提供最新 MEDLINE/PubMed 检索与官方 E-utilities 批量元数据接口。",
+            "checks": ["做系统评价（PRISMA）时保存精确检索式、MeSH 版本与检索当日时间戳。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_d9321e0fb4aa44dd82ef88701c86d08e", "https://pubmed.ncbi.nlm.nih.gov/"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_75ccefe6ec4e53c878cafb0de93dcda2",
+            "match_hint": "ovid_lww",
+            "rank": 3,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 OVID LWW 全文期刊，覆盖临床医学与护理学核心外文期刊。",
+            "checks": ["核实已订 LWW 期刊清单与校外 VPN 登录跳转状态。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_75ccefe6ec4e53c878cafb0de93dcda2"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_f510b0bae01b2d172a8a5c77415c5935",
+            "match_hint": "lancet",
+            "rank": 4,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 The Lancet（柳叶刀），支撑顶级临床医学与公共卫生文献全文获取。",
+            "checks": ["核对柳叶刀主刊及各子刊的订阅回溯年限。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_f510b0bae01b2d172a8a5c77415c5935"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_a6593f73d577b24870de7b056d9f619c",
+            "match_hint": "nejm",
+            "rank": 5,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 NEJM 新英格兰医学期刊，适合高质量临床试验与综述全文核对。",
+            "checks": ["核对全文 PDF 与补充附录权限。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_a6593f73d577b24870de7b056d9f619c"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clinical-trials-and-chinese-med",
+        "label": "临床试验注册信息与中文医药文献",
+        "needed": "NCT/注册号、干预措施、样本量、主要结局指标、试验状态；以及中文医学期刊/学位论文与中华系列期刊全文。",
+        "sources": [
+          {
+            "id": "ext-clinicaltrials",
+            "rank": 1,
+            "fit": "official_public",
+            "evidence": "ClinicalTrials.gov 提供公开临床试验方案与结果，并支持 REST API v2 结构化导出。",
+            "checks": ["区分招募中、已完成与已发表结果的试验，记录最后更新日期。"],
+            "urls": ["https://clinicaltrials.gov/"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_1035d94ad8964ca69c29f24236f475af",
+            "match_hint": "sinomed",
+            "rank": 2,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 SinoMed 中国生物医学文献服务系统（文摘版），是中文循证系统评价必备的受控主题词检索库。",
+            "checks": ["注意馆网标注为文摘版，题录筛查后全文需跳转中华医学期刊、知网或万方医学获取。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_1035d94ad8964ca69c29f24236f475af"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_550115012555cf04584b8fe199c47153",
+            "match_hint": "yiigle",
+            "rank": 3,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购中华医学期刊全文数据库，直接覆盖中华医学会权威中文临床期刊与专家共识。",
+            "checks": ["核实目标中华系列期刊全文下载及指南检索权限。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_550115012555cf04584b8fe199c47153"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_30aedc1822bb492c80edf67c0d0f13e8",
+            "match_hint": "wanfang_med",
+            "rank": 4,
+            "fit": "listed_module",
+            "evidence": "郑州大学单列万方医学网，可与中华医学期刊和知网互补查全中文医药期刊与会议论文。",
+            "checks": ["核对医学学位论文、临床指南与会议论文导出格式。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_30aedc1822bb492c80edf67c0d0f13e8"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_c87051b988764662b36096d494a49049",
+            "match_hint": "cnki",
+            "rank": 5,
+            "fit": "platform_coverage",
+            "evidence": "中国知网(CNKI)资源总库覆盖国内医药卫生期刊与医学博硕士学位论文。",
+            "checks": ["核对医药卫生专辑检索范围与中文系统评价查重导出格式（NoteExpress/EndNote）。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_c87051b988764662b36096d494a49049"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "循证医学系统评价须保留各库完整检索式、检索日期与去重前后条数（PRISMA 流程）。",
+      "临床决策引用须回溯原始指南或经同行评审的全文。"
+    ],
+    "notes": [
+      "开放全文可补充馆网收录的 PMC (PubMed Central) 与 PLoS；教学解剖另可参考馆藏 OVID-Visible Body。"
+    ]
+  },
+  {
+    "id": "listed-company-disclosure-trading",
+    "title": "中国上市公司披露与交易",
+    "scope": "适用于中国上市公司公告原文核查、财务报表与股票交易面板数据的取数规划。",
+    "requirements": [
+      {
+        "id": "disclosure-originals",
+        "label": "公告与定期报告原文",
+        "needed": "证券代码、市场、公告标题、披露日期或时间、原文链接及更正记录。",
+        "sources": [
+          {
+            "id": "ext-cninfo",
+            "rank": 1,
+            "fit": "official_public",
+            "evidence": "巨潮资讯网按市场和公告类别提供官方指定信息披露检索与原文入口。",
+            "checks": ["逐条核对公告与更正版本，登记原文地址及披露日；需要时分精度时核对页面时间戳。"],
+            "urls": ["https://www.cninfo.com.cn/new/commonUrl?url=disclosure%2Flist%2Fnotice"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "ext-sse-disclosures",
+            "rank": 2,
+            "fit": "official_public",
+            "evidence": "上交所官网提供沪市上市公司公告全文检索，可交叉核对。",
+            "checks": ["记录证券代码、公告日期及原文编号，市场覆盖按交易所实际范围核实。"],
+            "urls": ["https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_85371388b37747c3ac83422642a08d4f",
+            "match_hint": "csmar",
+            "rank": 3,
+            "fit": "platform_coverage",
+            "evidence": "郑州大学正式订购国泰安 CSMAR 系列研究数据库，可生成事件与公告日期初筛清单。",
+            "checks": ["登录核验郑州大学已购 CSMAR 子库是否包含所需公告/财报公布日表，再抽样比对原公告。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_85371388b37747c3ac83422642a08d4f"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      },
+      {
+        "id": "stock-trading",
+        "label": "股票行情与财务交易变量",
+        "needed": "证券标识、交易日期、收盘价、成交量、复权口径、交易状态及财务报表合并口径。",
+        "sources": [
+          {
+            "id": "zzu-DB_85371388b37747c3ac83422642a08d4f",
+            "match_hint": "csmar",
+            "rank": 1,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式列示国泰安 CSMAR 系列研究数据库，适合获取标准化的中国股票交易、财务及治理面板数据。",
+            "checks": [
+              "核实市场覆盖（A股/科创板/北交所）、复权收益率口径与单次导出行数限制。",
+              "导出小样本后使用 catalog.py audit-csv 检查股票代码+交易日复合主键重复与日期边界。"
+            ],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_85371388b37747c3ac83422642a08d4f"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_8339df45d975418887320cadbc69b787",
+            "match_hint": "resset",
+            "rank": 2,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 RESSET 金融研究数据库，可与 CSMAR 交叉核验股票行情、财务与高频交易变量。",
+            "checks": ["务必通过郑州大学图书馆详情页进入认证入口，核实所需字段口径、行业分类版本与导出限制。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_8339df45d975418887320cadbc69b787"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_7f2f6f0f1ac99ed0bff54acb183a3915",
+            "match_hint": "infobank",
+            "rank": 3,
+            "fit": "platform_coverage",
+            "evidence": "郑州大学订购高校财经数据库 InfoBank，可补充上市公司资讯、行业与财经统计报道。",
+            "checks": ["核实具体专题库权限与日期回溯范围。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_7f2f6f0f1ac99ed0bff54acb183a3915"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "采用交易所交易日历，分别区分事件发生日、公告披露日和可交易日。",
+      "先抽样走通 3–5 家公司的原文、字段定义、连接键与 CSV 审计，再全量导出。"
+    ],
+    "notes": [
+      "公告数据库适合作为发现工具；事件研究证据以巨潮/交易所原披露及更正公告为准。"
+    ]
+  },
+  {
+    "id": "china-policy-official-statistics-and-global-macro",
+    "title": "中国政策法规、官方统计与国际宏观数据",
+    "scope": "适用于法律法规效力核对、中国地区/行业统计面板，以及跨国宏观时间序列对照。",
+    "requirements": [
+      {
+        "id": "policy-text",
+        "label": "政策原文、法律法规与司法案例",
+        "needed": "发布机关、文号、成文/公布/施行/废止日期、全文与修订沿革。",
+        "sources": [
+          {
+            "id": "ext-gov-policy",
+            "rank": 1,
+            "fit": "official_public",
+            "evidence": "国务院政策文件库收录公开发布的行政法规、规章及规范性文件。",
+            "checks": ["区分成文、公布与实施日期，核对发文机关与附件原文。"],
+            "urls": ["https://sousuo.www.gov.cn/zcwjk/"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "ext-npc-legislation",
+            "rank": 2,
+            "fit": "official_public",
+            "evidence": "国家法律法规数据库提供权威法规原文、版本与现行有效状态核验。",
+            "checks": ["按文号与公布机关核对修订沿革并登记访问日期。"],
+            "urls": ["https://flk.npc.gov.cn/"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_03f03cb66a75416388faf5a8f721acd9",
+            "match_hint": "pkulaw",
+            "rank": 3,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购北大法宝——中国法律信息总库，适合法规关联检索与司法案例分析。",
+            "checks": ["核实郑大已购子库（法律法规/司法案例/法学期刊）权限，引用法条时回查原发文机关。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_03f03cb66a75416388faf5a8f721acd9"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_85e2487b4ca04f86b303e388555828f5",
+            "match_hint": "heinonline",
+            "rank": 4,
+            "fit": "platform_coverage",
+            "evidence": "郑州大学正式订购 HeinOnline，可补充国际法、比较法与外文法学期刊及条约文献。",
+            "checks": ["核实已订专题合集覆盖范围。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_85e2487b4ca04f86b303e388555828f5"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      },
+      {
+        "id": "official-statistical-series",
+        "label": "中国官方统计指标、地区面板与智库报告",
+        "needed": "指标原名、地区、频率、计量单位、现价/不变价口径、发布年与统计参考年。",
+        "sources": [
+          {
+            "id": "ext-nbs-data",
+            "rank": 1,
+            "fit": "official_public",
+            "evidence": "国家统计局“国家数据”与统计年鉴入口提供权威月度、季度、年度统计资料。",
+            "checks": ["核对累计值与当期值、行政区划调整及指标修订说明。"],
+            "urls": ["https://data.stats.gov.cn/", "https://www.stats.gov.cn/sj/ndsj/"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_18db64f0789f43b18db484c0a6b66254",
+            "match_hint": "eps",
+            "rank": 2,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 EPS 全球统计数据/分析平台，适合批量提取中国宏观、区域、省市县与行业统计年鉴面板数据。",
+            "checks": ["核实郑大已开通子库清单，抽选 3–5 个关键指标与国家统计局原表核对单位与修订口径。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_18db64f0789f43b18db484c0a6b66254"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_682e3ee3ca1346f6aede7a691c5e5a65",
+            "match_hint": "drcnet",
+            "rank": 3,
+            "fit": "platform_coverage",
+            "evidence": "郑州大学正式订购国研网，提供宏观经济监测、区域与行业研究报告及专题统计数据。",
+            "checks": ["核对报告发布时间与底层统计口径出处。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_682e3ee3ca1346f6aede7a691c5e5a65"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_976cabf8f52c4a2fbb7cbbac8bac8df2",
+            "match_hint": "pishu",
+            "rank": 4,
+            "fit": "platform_coverage",
+            "evidence": "郑州大学正式订购皮书数据库（社科文献出版社蓝皮书系列），适合查区域发展、产业与社会年度报告。",
+            "checks": ["区分出版年份与数据统计年份，核对原文引用的统计出处。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_976cabf8f52c4a2fbb7cbbac8bac8df2"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      },
+      {
+        "id": "global-macro-cross-country",
+        "label": "跨国宏观时间序列与历史发布版本",
+        "needed": "经济体 ISO 代码、指标代码、频率、单位、季调规则、观测期与历史发布批次（vintage）。",
+        "sources": [
+          {
+            "id": "ext-world-bank-wdi",
+            "rank": 1,
+            "fit": "official_public",
+            "evidence": "世界银行 WDI 提供公开网页检索与免 Key REST API v2（已含单条公开样本实测记录），馆网亦单列 World Bank 入口。",
+            "checks": ["剔除地区汇总代码（如 WLD/EAS），固定指标代码与下载日期。"],
+            "urls": ["https://data.worldbank.org/indicator", "https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_3ac2f04c975434f4b50512844b16c44d"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "ext-fred",
+            "rank": 2,
+            "fit": "official_public",
+            "evidence": "FRED / ALFRED 支持宏观序列与历史实时版本（realtime_period）回溯。",
+            "checks": ["核对数据生产者、季调状态与免费 API Key 申请要求。"],
+            "urls": ["https://fred.stlouisfed.org/"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "ext-imf-weo",
+            "rank": 3,
+            "fit": "official_public",
+            "evidence": "IMF WEO 提供历次发布批次的跨国宏观历史值、估计值与预测值。",
+            "checks": ["固定具体发布年份/月份批次，严格区分历史实绩与预测值。"],
+            "urls": ["https://data.imf.org/Datasets/WEO"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "保存原文出处、指标口径与抓取日期；跨地区/跨时期合并前检查行政区划、价格基期与单位。"
+    ],
+    "notes": [
+      "第三方数据库（如 EPS、国研网、北大法宝）便于高效取数与发现线索，正式引用政策与统计数值应优先回查原发布机关。"
+    ]
+  },
+  {
+    "id": "engineering-standards-and-central-plains-humanities",
+    "title": "工程专利标准与中原古籍地方文献研究",
+    "scope": "覆盖郑州大学工科（水利/土木/信息/机械/化工）会议与专利检索，以及中原历史文化、考古、古籍、石刻与方志文献研究。",
+    "requirements": [
+      {
+        "id": "engineering-papers-and-patents",
+        "label": "工程会议论文、技术标准与专利文献",
+        "needed": "篇名/专利号、申请人/作者、分类号（IPC/受控词）、发表或公开日、法律状态与全文。",
+        "sources": [
+          {
+            "id": "zzu-DB_1f5291166ab14155a989cf788ba3ba57",
+            "match_hint": "ei",
+            "rank": 1,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 Engineering Village Compendex（EI 工程索引数据库），适合工程技术文献系统查全。",
+            "checks": ["结合受控主题词检索并记录检索式，全文通过 DOI 跳转出版商平台。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_1f5291166ab14155a989cf788ba3ba57"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_a8a192825a17422fb39041942205c23f",
+            "match_hint": "ieee",
+            "rank": 2,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 IEEE Electronic Library，覆盖电子电气、计算机与通信全文期刊、会议录及技术标准。",
+            "checks": ["核对目标会议录及 IEEE 标准包的机构全文下载权限。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_a8a192825a17422fb39041942205c23f"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_475b042491d045a7a77388643658e7a4",
+            "match_hint": "acm",
+            "rank": 3,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 ACM Digital Library，覆盖计算机科学与人工智能顶级会议与期刊。",
+            "checks": ["核对目标会议论文集与回溯年份全文权限。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_475b042491d045a7a77388643658e7a4"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_76c7977933894c43ae49bc03a981a808",
+            "match_hint": "asce",
+            "rank": 4,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购 ASCE Library（美国土木工程师学会），支撑土木与水利工程核心期刊与会议检索。",
+            "checks": ["核对土木/水利目标期刊的订阅年份。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_76c7977933894c43ae49bc03a981a808"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_c56ff73de8fd1bce81c98388582e0c53",
+            "match_hint": "patyee",
+            "rank": 5,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购壹专利数据库，适合全球专利检索、同族专利分析与批量题录导出。",
+            "checks": ["核实账号并发限制、单次导出条数与法律状态更新滞后期。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_c56ff73de8fd1bce81c98388582e0c53"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_8d373b75aef4b8166930581ed302212a",
+            "match_hint": "cnipa",
+            "rank": 6,
+            "fit": "official_public",
+            "evidence": "馆网免费库及国家知识产权局专利检索及分析系统是核验中国专利公开号与权威法律状态的官方入口。",
+            "checks": ["注册官方免费个人账号，核对申请号、公开号、IPC 分类号及最新法律状态。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_8d373b75aef4b8166930581ed302212a", "https://pss-system.cponline.cnipa.gov.cn/"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "ext-openalex",
+            "rank": 7,
+            "fit": "official_public",
+            "evidence": "OpenAlex 开放学术图谱支持免认证 REST API 批量获取跨学科论文、机构合作与引文元数据。",
+            "checks": ["批量计量分析前抽查 10 条 DOI 与 Crossref / WOS 对照覆盖完整性。"],
+            "urls": ["https://openalex.org/"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      },
+      {
+        "id": "central-plains-ancient-and-local-records",
+        "label": "古籍、方志、石刻、民国报刊与中原地方史料",
+        "needed": "书名/篇名、版本与刻年、卷次页码、底本收藏单位、高清影像或点校本出处。",
+        "sources": [
+          {
+            "id": "zzu-DB_7f8ee113ba6047bf9806606bb63b7d30",
+            "match_hint": "local_history",
+            "rank": 1,
+            "fit": "listed_module",
+            "evidence": "郑州大学馆藏列示中国地方历史文献数据库（本地镜像），专攻地方与中原历史史料。",
+            "checks": ["注意馆网标注为本地镜像（202.197.*），校外访问需先连接郑州大学 VPN。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_7f8ee113ba6047bf9806606bb63b7d30"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_7bfe4d2d2fad466e97c92074a7e37cf8",
+            "match_hint": "fangzhi",
+            "rank": 2,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购中国数字方志库，覆盖历代省府州县地方志全文与影像。",
+            "checks": ["核实目标河南/中原县志版本年份、原书影像清晰度及引用卷次页码。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_7bfe4d2d2fad466e97c92074a7e37cf8"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_5aa64e3ac7d04ebb9c5c722da916a811",
+            "match_hint": "guji_zhonghua",
+            "rank": 3,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购中华经典古籍库（中华书局整理点校本），适合权威标点引文核对。",
+            "checks": ["核实具体已购专辑（如二十四史/清史稿/通鉴等）及全文复制限制。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_5aa64e3ac7d04ebb9c5c722da916a811"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_b0275bb9367f4b968cb0f819403e6482",
+            "match_hint": "guji_stone",
+            "rank": 4,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购中国历代石刻史料汇编，直接支撑考古、金石学与中原碑刻研究。",
+            "checks": ["核对录文与原拓片/释文出处，引用时注明石刻年代与藏地。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_b0275bb9367f4b968cb0f819403e6482"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_952fc9570f074940a58d5ced9eb842d3",
+            "match_hint": "guji_erudition",
+            "rank": 5,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购爱如生基本古籍库，可与中华经典古籍库、古籍馆数据库镜像及汉籍数字图书馆交叉核验底本。",
+            "checks": ["核对客户端/网页端访问说明及同库原版影像。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_952fc9570f074940a58d5ced9eb842d3"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_558a4d474d3e49b1b3da2d87cb86ff64",
+            "match_hint": "wanqing_minguo",
+            "rank": 6,
+            "fit": "listed_module",
+            "evidence": "郑州大学正式订购晚清民国期刊全文数据库（与民国图书数据库互补），覆盖近现代报刊一手史料。",
+            "checks": ["核对具体起止年份、影像下载权限与报刊期号元数据。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_558a4d474d3e49b1b3da2d87cb86ff64"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          },
+          {
+            "id": "zzu-DB_c169983f438d4a6a9193055a807599ad",
+            "match_hint": "duxiu",
+            "rank": 7,
+            "fit": "platform_coverage",
+            "evidence": "读秀学术搜索可检索中文史学专著、古籍整理本并支持跨馆文献传递。",
+            "checks": ["先检索书目与目录页确认版本，再按馆方文献传递规则获取所需章节。"],
+            "urls": ["https://resourcelib.zzu.edu.cn/databaseDetail?databaseNum=DB_c169983f438d4a6a9193055a807599ad"],
+            "verification": {
+              "account_login": "not_tested",
+              "required_fields": "not_tested",
+              "required_export": "not_tested"
+            }
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "专利与标准须核验最新法律/现行有效状态；古籍方志引用须逐页核对原刻本或高清影印底本。"
+    ],
+    "notes": [
+      "郑州大学古籍与人文资源还包含古籍馆数据库镜像、汉籍数字图书馆、民国图书数据库、瀚堂典藏、CADAL 及高校古文献资源库，可用 find 关键词补充检索。"
+    ]
+  }
+]
