@@ -70,6 +70,20 @@ $skills = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPat
     $SkillsDir, [ref]$provider, [ref]$drive
 )
 if ($provider.Name -ne 'FileSystem') { throw 'SkillsDir must be a filesystem directory.' }
+
+# Windows TEMP can contain 8.3 aliases. Get-ChildItem returns long paths, so
+# expand the existing prefix before computing the stage, backup and target.
+# The remaining directories may not exist yet, especially during -WhatIf.
+function Get-CatalogDirectoryPath([string] $Directory) {
+    if (Test-Path -LiteralPath $Directory) {
+        return (Get-Item -LiteralPath $Directory -Force).FullName
+    }
+    $parent = [IO.Path]::GetDirectoryName($Directory)
+    if (-not $parent) { throw 'Cannot resolve the installation directory.' }
+    return [IO.Path]::Combine((Get-CatalogDirectoryPath $parent), [IO.Path]::GetFileName($Directory))
+}
+
+$skills = Get-CatalogDirectoryPath $skills
 $skills = $skills.TrimEnd([char[]]@('/', '\'))
 $config = Split-Path -Parent $skills
 if (-not $config -or $skills -eq [IO.Path]::GetPathRoot($skills).TrimEnd([char[]]@('/', '\'))) {
@@ -128,7 +142,7 @@ try {
         Get-ChildItem -LiteralPath $newSkill -Recurse -Directory -Filter '__pycache__' -Force |
             ForEach-Object {
                 $cache = (Resolve-Path -LiteralPath $_.FullName).ProviderPath
-                if (-not $cache.StartsWith($newSkill + [IO.Path]::DirectorySeparatorChar) -or
+                if (-not $cache.StartsWith($newSkill + [IO.Path]::DirectorySeparatorChar, [StringComparison]::Ordinal) -or
                     ($_.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                     throw 'Unexpected cache path.'
                 }

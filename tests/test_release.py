@@ -331,6 +331,38 @@ class TestRelease(unittest.TestCase):
 
 class TestInstall(unittest.TestCase):
     @unittest.skipUnless(sys.platform == 'win32', 'Windows PowerShell')
+    def test_windows_short_path_with_source_cache(self):
+        import ctypes
+
+        with tempfile.TemporaryDirectory(prefix='zzu ') as tmp:
+            root = Path(tmp)
+            script = root / 'scripts' / 'update-skill.ps1'
+            script.parent.mkdir()
+            shutil.copyfile(ROOT / 'scripts' / script.name, script)
+            source = root / common.SKILL_DIR.relative_to(ROOT)
+            shutil.copytree(common.SKILL_DIR, source, ignore=shutil.ignore_patterns('__pycache__'))
+            cache = source / 'scripts' / '__pycache__'
+            cache.mkdir()
+            (cache / 'demo.pyc').write_bytes(b'fixture')
+
+            # Windows may expose TEMP via a DOS alias. On volumes without short
+            # names the API returns the original path and we still check cleanup.
+            buf = ctypes.create_unicode_buffer(32768)
+            size = ctypes.windll.kernel32.GetShortPathNameW(tmp, buf, len(buf))
+            self.assertTrue(0 < size < len(buf))
+            dest = Path(buf.value) / 'new' / 'skills'
+            cmd = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                   '-File', str(script), '-Local', '-SkillsDir', str(dest)]
+            for expected in (b'True', b'False'):
+                result = subprocess.run(cmd, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(expected, result.stdout)
+                self.assertFalse(list(dest.parent.glob('*-update-*')))
+            self.assertTrue((dest / source.name / 'SKILL.md').is_file())
+            self.assertFalse(list(dest.rglob('__pycache__')))
+            self.assertTrue((cache / 'demo.pyc').is_file())
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows PowerShell')
     def test_windows_without_hash_cmdlet_and_changed_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / 'test client' / 'skills'
