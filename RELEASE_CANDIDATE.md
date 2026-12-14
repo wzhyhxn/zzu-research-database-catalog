@@ -1,6 +1,6 @@
 # GitHub Release 候选说明
 
-**建议版本 v1.0.1**。本次优先修复 v1.0.0 的快照交付、安装和证据一致性问题，将用户侧检索扩展留给 v1.1.0。当前仅提供候选文件，未执行提交、推送、打标签或发布。
+**建议版本 v1.0.1**。本次优先修复 v1.0.0 的快照交付、安装和证据一致性问题，将用户侧检索扩展留给 v1.1.0。候选代码已推送到 `main`，尚未创建 v1.0.1 标签或发布 Release。
 
 ## 英文提交信息
 
@@ -32,10 +32,10 @@ and make repeat installs independent of the PowerShell Get-FileHash command.
 - [x] 采集真实公开元数据，核对两轮成功结果、日期、筛选统计和旧 ID。
 - [x] 复核研究模板、反向引用、外部核验、可选工具和 README。
 - [x] 运行 Windows 本地离线测试及重复安装回归。
-- [ ] 在原生 macOS 和 Linux 执行 Bash 安装测试，确认 GitHub Actions 矩阵结果。
+- [x] 在 macOS 和 Ubuntu 执行 Bash 安装测试，核对 [三平台六组 CI](https://github.com/wzhyhxn/zzu-research-database-catalog/actions/runs/49283283974)。
 - [ ] 维护者复核馆方简介的再分发条件、含 HTTP 的附加入口及冲突条目。
-- [ ] 复查实际提交差异，确保没有 HAR、原始响应、账号资料、CSV、SQLite、缓存及构建输出。用 Git 客户端纳入 `.agents`、`.github`、`.gitattributes` 和 `.gitignore`。
-- [ ] 维护者决定版本号后再创建提交及标签，核对发布标签与预期提交一致。在隔离目录从该标签安装，运行 `stats` 和 `find`。
+- [x] 复查实际提交差异，排除 HAR、原始响应、账号资料、CSV、SQLite、缓存及构建输出。已纳入 `.agents`、`.github`、`.gitattributes` 和 `.gitignore`。
+- [ ] 维护者决定版本号后再创建标签，核对发布标签与预期提交一致。在隔离目录从该标签安装，运行 `stats` 和 `find`。
 - [ ] 对最终上传的压缩包核对 SHA-256，在发布页记录测试环境及尚未验证范围。
 
 如发布前更新快照，请同步更新上述草稿、质量报告和回归样本。当前文稿中的数字只适用于本次候选。

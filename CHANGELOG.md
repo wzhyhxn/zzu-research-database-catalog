@@ -16,7 +16,7 @@
 
 - 新增 `pipeline/refresh_catalog.py` 和 `pipeline/verify_assets.py`。更新前重建并核对七份资产，检查引用、反链、日期及覆盖，写入失败时尝试恢复旧文件。README 的快照区块随发布流程同步。
 - 清除脚本、样式、嵌套认证参数和可见凭据。加入超时、有限退避重试、结构异常与失效筛选检查。
-- PowerShell 改用 .NET SHA-256，解除对 `Get-FileHash` 的依赖。Bash 加入内容比较、备份和替换失败恢复逻辑。
+- PowerShell 改用 .NET SHA-256，解除对 `Get-FileHash` 的依赖。安装前展开已有目录的 Windows 8.3 短路径，避免缓存清理时误报越界。Bash 加入内容比较、备份和替换失败恢复逻辑。
 - 增加离线回归和三平台 CI 配置。保持 Python 3.10+、标准库运行环境、MIT License 与上游版权。
 
 ### 升级注意事项
