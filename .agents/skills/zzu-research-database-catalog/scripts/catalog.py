@@ -166,8 +166,8 @@ def annotate_access_assessment(record, today: date | None = None):
 
 def supports_carsi(record) -> bool:
     assessment = record.get('access_assessment') or {}
-    if assessment.get('carsi_supported') is True:
-        return True
+    if isinstance(assessment.get('carsi_supported'), bool):
+        return assessment['carsi_supported']
     methods = assessment.get('off_campus_methods') or []
     return any(str(m).strip().upper() == 'CARSI' for m in methods)
 
@@ -373,10 +373,29 @@ def plan(project_id, requirement_id):
     }
 
 
+def coverage(records):
+    """Recount normalized fields without using the snapshot's stored totals."""
+    return {
+        'descriptions': sum(bool(item.get('description')) for item in records),
+        'with_subjects': sum(bool(item.get('metadata', {}).get('学科')) for item in records),
+        'with_record_types': sum(bool(item.get('metadata', {}).get('类型')) for item in records),
+        'carsi': sum(supports_carsi(item) for item in records),
+        'trials': sum(item.get('status') == '试用' for item in records),
+        'self_built': sum(item.get('status') == '自建' for item in records),
+        'build_status_counts': dict(sorted(Counter(
+            str(access['metaersp_build_status']) for item in records
+            if 'metaersp_build_status' in (access := item.get('access_assessment') or {})
+        ).items())),
+    }
+
+
 def stats():
     lib_items = library_catalog()
     ext_items = external_sources()
     tools = tool_index()
+    measured = coverage(lib_items)
+    meta = snapshot_meta()
+    declared = meta.get('metaersp', {})
     by_group = Counter(item.get('group', '未分组') for item in lib_items)
     by_status = Counter(item.get('status', '未知') for item in lib_items)
     tool_statuses = Counter(row.get('status', 'unknown') for row in tools.values())
@@ -391,10 +410,13 @@ def stats():
                 'trial_period': annotated.get('trial_period'),
             })
     return {
-        'snapshot': snapshot_meta(),
+        'snapshot': meta,
+        'coverage': measured,
+        'coverage_consistent': (all(declared.get(k) == v for k, v in measured.items())
+                                if declared else None),
         'library_total': len(lib_items),
         'external_total': len(ext_items),
-        'carsi_supported_count': sum(1 for item in lib_items if supports_carsi(item)),
+        'carsi_supported_count': measured['carsi'],
         'by_group': dict(by_group),
         'by_status': dict(by_status),
         'tool_survey_total': len(tools),

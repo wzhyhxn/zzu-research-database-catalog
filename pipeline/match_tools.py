@@ -168,6 +168,8 @@ def match_catalog_tools(
                 'candidates': [],
             })
 
+    if not lib_items or len({r['id'] for r in all_items}) != len(all_items) or not kb_entries:
+        raise ValueError('馆藏或知识库为空，或来源 ID 重复。')
     output_path = assets_dir / 'tool_options.jsonl'
     write_jsonl(output_path, rows)
     return {

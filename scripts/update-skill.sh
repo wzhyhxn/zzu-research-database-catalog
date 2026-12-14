@@ -36,6 +36,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 [[ -n "$MODE" ]] || usage
+[[ "$MODE" != version || "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || usage
+[[ -z "$PROJECT_ROOT" || -d "$PROJECT_ROOT" ]] || usage
 
 if [[ -z "$SKILLS_DIR" ]]; then
   [[ -n "$CLIENT" ]] || usage
@@ -66,8 +68,16 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   exit 0
 fi
 
+[[ ! -L "$SKILLS_DIR" && ! -L "$TARGET" ]] || { echo "Refusing symlink" >&2; exit 1; }
 mkdir -p "$SKILLS_DIR"
-STAGE="$(mktemp -d)"
+SKILLS_DIR="$(cd "$SKILLS_DIR" && pwd -P)"
+TARGET="$SKILLS_DIR/$SKILL_NAME"
+[[ "$SKILLS_DIR" != / && ( ! -e "$TARGET" || -d "$TARGET" ) ]] || usage
+if [[ "$MODE" == local && "$TARGET" == "$(cd "$REPO_ROOT/$SKILL_REL" && pwd -P)" ]]; then
+  echo "Local source already installed in this project" >&2
+  exit 1
+fi
+STAGE="$(mktemp -d "$SKILLS_DIR/../.zzu-stage.XXXXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
 
 STAGED_SKILL="${STAGE}/${SKILL_NAME}"
@@ -80,21 +90,29 @@ else
     exit 1
   }
   mkdir -p "${STAGE}/unpacked"
-  git -C "$REPO_ROOT" archive --format=tar "$VERSION" -- "$SKILL_REL" | tar -x -C "${STAGE}/unpacked"
+  git -C "$REPO_ROOT" archive --format=tar "refs/tags/$VERSION" -- "$SKILL_REL" | tar -x -C "${STAGE}/unpacked"
   STAGED_SKILL="${STAGE}/unpacked/${SKILL_REL}"
 fi
 
-for req in SKILL.md scripts/catalog.py assets/catalog.jsonl; do
+for req in SKILL.md scripts/catalog.py assets/catalog.jsonl assets/snapshot.json references/data-model.md; do
   [[ -f "${STAGED_SKILL}/${req}" ]] || { echo "Missing ${req}" >&2; exit 1; }
 done
 
 BACKUP=""
 if [[ -e "$TARGET" ]]; then
+  if diff -qr -x __pycache__ -x '*.pyc' -x '*.pyo' "$STAGED_SKILL" "$TARGET" >/dev/null; then
+    echo "Unchanged $TARGET"
+    exit 0
+  fi
   BACKUP_ROOT="$(dirname "$SKILLS_DIR")/skill-backups/${SKILL_NAME}"
+  [[ ! -L "$(dirname "$BACKUP_ROOT")" && ! -L "$BACKUP_ROOT" ]] || exit 1
   mkdir -p "$BACKUP_ROOT"
-  BACKUP="${BACKUP_ROOT}/backup-$(date +%Y%m%d-%H%M%S)"
+  BACKUP="${BACKUP_ROOT}/backup-$(date +%Y%m%d-%H%M%S)-${STAGE##*.}"
   mv "$TARGET" "$BACKUP"
 fi
 
-mv "$STAGED_SKILL" "$TARGET"
+if ! mv "$STAGED_SKILL" "$TARGET"; then
+  if [[ -n "$BACKUP" && ! -e "$TARGET" ]]; then mv "$BACKUP" "$TARGET"; fi
+  exit 1
+fi
 echo "Installed ${SKILL_NAME} -> ${TARGET}${BACKUP:+ (backup: ${BACKUP})}"

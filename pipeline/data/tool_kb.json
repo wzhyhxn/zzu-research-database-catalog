@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1",
   "generated_on": "2026-12-13",
-  "entry_count": 199,
+  "entry_count": 198,
   "curated_count": 12,
-  "imported_from_upstream_count": 187,
+  "imported_from_upstream_count": 186,
   "entries": [
     {
       "kb_id": "kb-pubmed-ncbi",
@@ -19,7 +19,7 @@
       "status": "dedicated_tool",
       "checked_on": "2026-12-13",
       "runtime_test": "not_run",
-      "coverage": "覆盖生物医学、临床医学与公共卫生题录及摘要（MEDLINE/PubMed）；{institution}本地检索系统与全文链接权限需分别核验。",
+      "coverage": "NCBI 公开服务可检索 PubMed 题录和 PMC 元数据。二者的记录范围和标识符不同，机构本地系统及全文权限需另行核验。",
       "api_prerequisites": "NCBI E-utilities 公开免认证可用（限 3 req/s），申请免费 NCBI API Key 后提升至 10 req/s；批量抓取须遵守 NCBI 使用政策。",
       "candidates": [
         {
@@ -158,23 +158,23 @@
         "OpenAlex"
       ],
       "status": "dedicated_tool",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "runtime_test": "not_run",
       "coverage": "全球开放学术论文、作者、机构、期刊、概念主题与引文网络元数据（CC0）。",
-      "api_prerequisites": "免费开放 REST API，在请求头提供 mailto 进入 polite pool 可获更高配额；也提供完整月度快照。",
+      "api_prerequisites": "基础检索可匿名使用。游标翻页及较大规模获取请按官方认证文档配置 API Key，并核对当日额度。",
       "candidates": [
         {
           "name": "OpenAlex REST API",
           "kind": "官方 REST API",
-          "url": "https://docs.openalex.org/",
+          "url": "https://help.openalex.org/api/authentication/",
           "scope": "Works、Authors、Sources、Institutions、Topics 全字段过滤与分组聚合",
           "operations": "全文/标题/DOI/ORCID/ROR 检索、引文关系与 group_by 统计",
           "output": "JSON",
-          "batch": "支持 cursor 游标分页（单页最多 200 条）及官方 S3 快照",
-          "auth": "免认证（建议附带 mailto 参数）",
+          "batch": "支持 cursor 游标分页及官方快照，配额以最新文档为准",
+          "auth": "基础检索可匿名，游标翻页需 API Key",
           "candidate_status": "具公开依据，未实测",
           "evidence_urls": [
-            "https://docs.openalex.org/"
+            "https://help.openalex.org/api/authentication/"
           ]
         },
         {
@@ -187,7 +187,7 @@
           "operations": "链式过滤、分页迭代与摘要倒排索引还原",
           "output": "Python dict / JSON",
           "batch": "内置 paginate 游标迭代器",
-          "auth": "配置 config.email",
+          "auth": "按客户端版本配置 OpenAlex API Key，勿将密钥写入项目",
           "candidate_status": "具公开依据，未实测",
           "evidence_urls": [
             "https://github.com/J535D165/pyalex"
@@ -364,11 +364,10 @@
     },
     {
       "kb_id": "kb-world-bank-wdi",
-      "canonical_key": "worldbank",
+      "canonical_key": null,
       "canonical_name": "World Bank Indicators API v2",
       "match_terms": [
-        "ext-world-bank-wdi",
-        "the World Bank（世界银行报告）"
+        "ext-world-bank-wdi"
       ],
       "status": "dedicated_tool",
       "checked_on": "2026-12-13",
@@ -706,7 +705,7 @@
           "stars_observed_on": "2026-12-08",
           "last_update": "2022-11-09",
           "license": "BSD-3-Clause",
-          "candidate_status": "具公开依据，未实测",
+          "candidate_status": "上游仓库已归档，仅作历史参考，未实测",
           "url": "https://github.com/ElsevierDev/elsapy",
           "github_url": "https://github.com/ElsevierDev/elsapy",
           "evidence_urls": [
@@ -985,7 +984,7 @@
           "stars_observed_on": "2026-12-08",
           "last_update": "2022-11-09",
           "license": "BSD-3-Clause",
-          "candidate_status": "具公开依据，未实测",
+          "candidate_status": "上游仓库已归档，仅作历史参考，未实测",
           "url": "https://github.com/ElsevierDev/elsapy",
           "github_url": "https://github.com/ElsevierDev/elsapy",
           "evidence_urls": [
@@ -2691,7 +2690,7 @@
           "stars_observed_on": "2026-12-08",
           "last_update": "2022-11-09",
           "license": "BSD-3-Clause",
-          "candidate_status": "具公开依据，未实测",
+          "candidate_status": "上游仓库已归档，仅作历史参考，未实测",
           "url": "https://github.com/ElsevierDev/elsapy",
           "github_url": "https://github.com/ElsevierDev/elsapy",
           "evidence_urls": [
@@ -3436,7 +3435,7 @@
           "name": "Springer Nature API",
           "kind": "官方 API",
           "scope": "SpringerProtocols",
-          "operations": "产品迁移至 Springer Nature Link；通用 Meta 查 DOI 题录，按 XMU 协议核对协议正文/API 能力。",
+          "operations": "产品迁移至 Springer Nature Link；通用 Meta 查 DOI 题录，按机构协议核对协议正文/API 能力。",
           "batch": "未明确查到该工具的批量参数或额度。",
           "output": "题录；协议 HTML/PDF 或授权响应，覆盖未验证。",
           "auth": "API 凭证；已登记应用与本库具体授权另核",
@@ -6812,46 +6811,6 @@
       "provenance": "adapted_from_mit_upstream_tool_survey"
     },
     {
-      "kb_id": "kb-up-14647445",
-      "canonical_key": null,
-      "canonical_name": "厦门大学学术典藏库",
-      "match_terms": [
-        "厦门大学学术典藏库"
-      ],
-      "status": "unverified_lead",
-      "checked_on": "2026-12-08",
-      "runtime_test": "not_run",
-      "coverage": "{institution}馆方确认机构知识库为 dspace.xmu.edu.cn。PhilArchive 曾登记 dspace-oai/request 具体 OAI-PMH 路由并提示收割错误；公开检索工具无法读取 Identify 响应，当前可用性由馆方确认。",
-      "api_prerequisites": "开放元数据收割权限及文件许可未核实",
-      "candidates": [
-        {
-          "name": "mloesch/sickle",
-          "kind": "通用 OAI-PMH Python 客户端；{institution}端点可用性待核",
-          "scope": "通用 OAI-PMH 接口；PhilArchive 登记过{institution}路由但当前服务未验证",
-          "operations": "Identify、ListRecords、GetRecord，按 OAI 协议读取公开元数据",
-          "batch": "支持标准 resumptionToken；{institution}数据范围和翻页未核实",
-          "output": "OAI-PMH XML／Python Dublin Core 字典",
-          "auth": "库本身无需登录；端点公开性、使用许可和范围须由{institution}确认",
-          "stars": 117,
-          "stars_observed_on": "2026-12-08",
-          "last_update": "2020-05-17（0.7.0 源码发布）",
-          "license": "BSD 3-Clause 条款文本；GitHub SPDX 为 NOASSERTION",
-          "candidate_status": "待核模块覆盖或授权",
-          "url": "https://github.com/mloesch/sickle",
-          "github_url": "https://github.com/mloesch/sickle",
-          "evidence_urls": [
-            "https://github.com/mloesch/sickle/blob/master/README.rst",
-            "https://github.com/mloesch/sickle/blob/master/LICENSE",
-            "https://github.com/mloesch/sickle/commit/14ef88e1aecce1b767ef7a3824e90c009899e1f7",
-            "https://api.github.com/repos/mloesch/sickle",
-            "https://philarchive.org/archives/view.pl?id=2600",
-            "https://github.com/mloesch/sickle"
-          ]
-        }
-      ],
-      "provenance": "adapted_from_mit_upstream_tool_survey"
-    },
-    {
       "kb_id": "kb-up-15487765",
       "canonical_key": null,
       "canonical_name": "月旦知识库",
@@ -6940,7 +6899,7 @@
         {
           "name": "eLIBRARY / RINC API 线索",
           "kind": "待证实的关联 API",
-          "scope": "关联书目/引文；未证实覆盖 eLIBRARY 全文或 XMU 试用。",
+          "scope": "关联书目/引文；未证实覆盖 eLIBRARY 全文或机构试用。",
           "operations": "未知；候选用途为 RINC 元数据，正式接入步骤未取得。",
           "batch": "未证实",
           "output": "未证实",

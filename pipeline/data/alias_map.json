@@ -1,614 +1,1425 @@
 {
   "cnki": {
     "canonical": "中国知网(CNKI)资源总库",
-    "aliases": ["CNKI", "中国知网", "知网", "中国学术期刊网络出版总库", "同方知网"],
-    "strict_tokens": ["中国知网", "同方知网", "cnki"],
+    "aliases": [
+      "CNKI",
+      "中国知网",
+      "知网",
+      "中国学术期刊网络出版总库",
+      "同方知网"
+    ],
+    "strict_tokens": [
+      "中国知网",
+      "同方知网",
+      "cnki"
+    ],
     "subjects": "综合;哲学社会科学;理工农医",
     "resource_type": "全文期刊;学位论文;会议论文;年鉴;报纸;标准",
     "carsi_hint": true,
-    "tags": ["中文期刊", "博硕士论文", "年鉴", "会议论文", "报纸", "标准"]
+    "tags": [
+      "中文期刊",
+      "博硕士论文",
+      "年鉴",
+      "会议论文",
+      "报纸",
+      "标准"
+    ]
   },
   "wanfang": {
     "canonical": "万方数据知识服务平台",
-    "aliases": ["万方", "万方数据", "Wanfang", "Wanfang Data"],
-    "strict_tokens": ["万方数据", "wanfangdata"],
+    "aliases": [
+      "万方",
+      "万方数据",
+      "Wanfang",
+      "Wanfang Data"
+    ],
+    "strict_tokens": [
+      "万方数据",
+      "wanfangdata"
+    ],
     "subjects": "综合;工程技术;医药卫生;社会科学",
     "resource_type": "全文期刊;学位论文;会议论文;标准;科技报告",
     "carsi_hint": true,
-    "tags": ["中文期刊", "学位论文", "会议论文", "科技报告", "标准"]
+    "tags": [
+      "中文期刊",
+      "学位论文",
+      "会议论文",
+      "科技报告",
+      "标准"
+    ]
   },
   "wanfang_med": {
     "canonical": "万方医学网",
-    "aliases": ["万方医学", "万方医学网"],
-    "strict_tokens": ["万方医学网", "万方医学"],
+    "aliases": [
+      "万方医学",
+      "万方医学网"
+    ],
+    "strict_tokens": [
+      "万方医学网",
+      "万方医学"
+    ],
     "subjects": "临床医学;基础医学;公共卫生;药学",
     "resource_type": "医学期刊;医学学位论文;临床指南",
     "carsi_hint": true,
-    "tags": ["临床医学", "中华医学会", "中文医学期刊"]
+    "tags": [
+      "临床医学",
+      "中华医学会",
+      "中文医学期刊"
+    ]
   },
   "vip": {
     "canonical": "维普中文期刊服务平台",
-    "aliases": ["维普", "CQVIP", "维普期刊", "中文科技期刊数据库"],
-    "strict_tokens": ["维普", "cqvip"],
+    "aliases": [
+      "维普",
+      "CQVIP",
+      "维普期刊",
+      "中文科技期刊数据库"
+    ],
+    "strict_tokens": [
+      "维普",
+      "cqvip"
+    ],
     "subjects": "综合;自然科学;工程技术;医药卫生;社会科学",
     "resource_type": "全文期刊",
     "carsi_hint": false,
-    "tags": ["中文期刊", "科技文献", "引文分析"]
+    "tags": [
+      "中文期刊",
+      "科技文献",
+      "引文分析"
+    ]
   },
   "duxiu": {
     "canonical": "读秀",
-    "aliases": ["读秀", "读秀学术搜索", "Duxiu"],
-    "strict_tokens": ["读秀", "duxiu"],
+    "aliases": [
+      "读秀",
+      "读秀学术搜索",
+      "Duxiu"
+    ],
+    "strict_tokens": [
+      "读秀",
+      "duxiu"
+    ],
     "subjects": "综合;人文社会科学;自然科学",
     "resource_type": "电子图书;知识发现;文献传递",
     "carsi_hint": false,
-    "tags": ["中文电子图书", "文献传递", "书目检索"]
+    "tags": [
+      "中文电子图书",
+      "文献传递",
+      "书目检索"
+    ]
   },
   "chaoxing": {
     "canonical": "超星图书",
-    "aliases": ["超星", "超星图书", "汇雅电子图书", "超星数字图书馆"],
-    "strict_tokens": ["超星图书", "汇雅电子图书", "超星数字图书馆"],
+    "aliases": [
+      "超星",
+      "超星图书",
+      "汇雅电子图书",
+      "超星数字图书馆"
+    ],
+    "strict_tokens": [
+      "超星图书",
+      "汇雅电子图书",
+      "超星数字图书馆"
+    ],
     "subjects": "综合;人文社会科学;自然科学",
     "resource_type": "电子图书",
     "carsi_hint": false,
-    "tags": ["中文电子图书", "专著阅读"]
+    "tags": [
+      "中文电子图书",
+      "专著阅读"
+    ]
   },
   "csmar": {
     "canonical": "国泰安CSMAR系列研究数据库",
-    "aliases": ["CSMAR", "国泰安", "国泰安数据库", "中国经济金融研究数据库"],
-    "strict_tokens": ["csmar", "国泰安"],
+    "aliases": [
+      "CSMAR",
+      "国泰安",
+      "国泰安数据库",
+      "中国经济金融研究数据库"
+    ],
+    "strict_tokens": [
+      "csmar",
+      "国泰安"
+    ],
     "subjects": "经济学;金融学;管理学",
     "resource_type": "数值事实;经济金融数据",
     "carsi_hint": false,
-    "tags": ["上市公司", "股票交易", "财务报表", "公司治理", "经济金融"]
+    "tags": [
+      "上市公司",
+      "股票交易",
+      "财务报表",
+      "公司治理",
+      "经济金融"
+    ]
   },
   "resset": {
     "canonical": "RESSET金融研究数据库",
-    "aliases": ["RESSET", "锐思", "锐思数据库", "RESSET/DB"],
-    "strict_tokens": ["resset", "锐思"],
+    "aliases": [
+      "RESSET",
+      "锐思",
+      "锐思数据库",
+      "RESSET/DB"
+    ],
+    "strict_tokens": [
+      "resset",
+      "锐思"
+    ],
     "subjects": "经济学;金融学;管理学",
     "resource_type": "数值事实;金融数据",
     "carsi_hint": false,
-    "tags": ["股票行情", "财务数据", "高频数据", "宏观行业"]
+    "tags": [
+      "股票行情",
+      "财务数据",
+      "高频数据",
+      "宏观行业"
+    ]
   },
   "eps": {
     "canonical": "EPS全球统计数据/分析平台",
-    "aliases": ["EPS", "EPS数据平台", "EPS全球统计"],
-    "strict_tokens": ["eps全球统计", "epsnet"],
+    "aliases": [
+      "EPS",
+      "EPS数据平台",
+      "EPS全球统计"
+    ],
+    "strict_tokens": [
+      "eps全球统计",
+      "epsnet"
+    ],
     "subjects": "经济学;统计学;管理学;区域经济",
     "resource_type": "数值事实;统计年鉴数据",
     "carsi_hint": false,
-    "tags": ["宏观经济", "区域统计", "年鉴数据", "面板数据", "行业统计"]
+    "tags": [
+      "宏观经济",
+      "区域统计",
+      "年鉴数据",
+      "面板数据",
+      "行业统计"
+    ]
   },
   "drcnet": {
     "canonical": "国研网",
-    "aliases": ["国研网", "DRCNet", "国务院发展研究中心信息网"],
-    "strict_tokens": ["国研网", "drcnet"],
+    "aliases": [
+      "国研网",
+      "DRCNet",
+      "国务院发展研究中心信息网"
+    ],
+    "strict_tokens": [
+      "国研网",
+      "drcnet"
+    ],
     "subjects": "经济学;公共政策;管理学",
     "resource_type": "研究报告;统计数据;政策分析",
     "carsi_hint": false,
-    "tags": ["宏观经济", "行业报告", "政策研究"]
+    "tags": [
+      "宏观经济",
+      "行业报告",
+      "政策研究"
+    ]
   },
   "pishu": {
     "canonical": "皮书数据库",
-    "aliases": ["皮书", "蓝皮书", "社会科学文献出版社皮书"],
-    "strict_tokens": ["皮书数据库", "pishu"],
+    "aliases": [
+      "皮书",
+      "蓝皮书",
+      "社会科学文献出版社皮书"
+    ],
+    "strict_tokens": [
+      "皮书数据库",
+      "pishu"
+    ],
     "subjects": "社会科学;经济学;政治学;区域发展",
     "resource_type": "研究报告;电子图书",
     "carsi_hint": false,
-    "tags": ["蓝皮书", "智库报告", "国情调研"]
+    "tags": [
+      "蓝皮书",
+      "智库报告",
+      "国情调研"
+    ]
   },
   "infobank": {
     "canonical": "高校财经数据库 InfoBank",
-    "aliases": ["InfoBank", "中国资讯行", "高校财经数据库"],
-    "strict_tokens": ["infobank", "高校财经数据库"],
+    "aliases": [
+      "InfoBank",
+      "中国资讯行",
+      "高校财经数据库"
+    ],
+    "strict_tokens": [
+      "infobank",
+      "高校财经数据库"
+    ],
     "subjects": "经济学;金融学;统计学",
     "resource_type": "数值事实;统计报表;商业资讯",
     "carsi_hint": false,
-    "tags": ["财经数据", "统计年鉴", "行业资讯"]
+    "tags": [
+      "财经数据",
+      "统计年鉴",
+      "行业资讯"
+    ]
   },
   "pkulaw": {
     "canonical": "北大法宝——中国法律信息总库",
-    "aliases": ["北大法宝", "PKULaw", "法宝"],
-    "strict_tokens": ["北大法宝", "pkulaw"],
+    "aliases": [
+      "北大法宝",
+      "PKULaw",
+      "法宝"
+    ],
+    "strict_tokens": [
+      "北大法宝",
+      "pkulaw"
+    ],
     "subjects": "法学;政治学;公共管理",
     "resource_type": "法律法规;司法案例;法学期刊",
     "carsi_hint": false,
-    "tags": ["法律法规", "司法案例", "法学期刊", "政策效力"]
+    "tags": [
+      "法律法规",
+      "司法案例",
+      "法学期刊",
+      "政策效力"
+    ]
   },
   "heinonline": {
     "canonical": "HeinOnline（法律全文数据库）",
-    "aliases": ["HeinOnline", "海因在线"],
-    "strict_tokens": ["heinonline"],
+    "aliases": [
+      "HeinOnline",
+      "海因在线"
+    ],
+    "strict_tokens": [
+      "heinonline"
+    ],
     "subjects": "法学;国际法;政治学",
     "resource_type": "法律期刊;国际条约;法律史料",
     "carsi_hint": false,
-    "tags": ["外文法学", "法学期刊", "国际法"]
+    "tags": [
+      "外文法学",
+      "法学期刊",
+      "国际法"
+    ]
   },
   "rendafuyin": {
     "canonical": "人大复印报刊资料",
-    "aliases": ["人大复印", "复印报刊资料", "中国人民大学书报资料中心"],
-    "strict_tokens": ["人大复印报刊资料"],
+    "aliases": [
+      "人大复印",
+      "复印报刊资料",
+      "中国人民大学书报资料中心"
+    ],
+    "strict_tokens": [
+      "人大复印报刊资料"
+    ],
     "subjects": "哲学社会科学;人文社科;经济学;法学;历史学",
     "resource_type": "全文期刊;二次精选文献",
     "carsi_hint": false,
-    "tags": ["人文社科", "中文核心", "专题精选"]
+    "tags": [
+      "人文社科",
+      "中文核心",
+      "专题精选"
+    ]
   },
   "cssci": {
     "canonical": "中文社会科学引文索引(CSSCI)",
-    "aliases": ["CSSCI", "南大核心", "中文社会科学引文索引"],
-    "strict_tokens": ["cssci", "中文社会科学引文索引"],
+    "aliases": [
+      "CSSCI",
+      "南大核心",
+      "中文社会科学引文索引"
+    ],
+    "strict_tokens": [
+      "cssci",
+      "中文社会科学引文索引"
+    ],
     "subjects": "人文社会科学",
     "resource_type": "文摘索引;引文数据库",
     "carsi_hint": false,
-    "tags": ["社科引文", "人文社科", "中文核心期刊"]
+    "tags": [
+      "社科引文",
+      "人文社科",
+      "中文核心期刊"
+    ]
   },
   "wos": {
     "canonical": "Web of Science（含SCIE 、SSCI、A&HCI、CPCI、CSCD、INSPEC、MEDLINE、INCITES、JCR、ESI）",
-    "aliases": ["Web of Science", "WOS", "SCI", "SCIE", "SSCI", "A&HCI", "CPCI", "JCR", "ESI", "InCites", "CSCD", "Inspec", "科睿唯安", "Clarivate"],
-    "strict_tokens": ["webofscience", "科睿唯安"],
+    "aliases": [
+      "Web of Science",
+      "WOS",
+      "SCI",
+      "SCIE",
+      "SSCI",
+      "A&HCI",
+      "CPCI",
+      "JCR",
+      "ESI",
+      "InCites",
+      "CSCD",
+      "Inspec",
+      "科睿唯安",
+      "Clarivate"
+    ],
+    "strict_tokens": [
+      "webofscience",
+      "科睿唯安"
+    ],
     "subjects": "综合;化学;材料科学;临床医学;工程技术;社会科学",
     "resource_type": "文摘索引;引文数据库;科研评价",
     "carsi_hint": true,
-    "tags": ["引文索引", "SCI", "SSCI", "影响因子", "ESI", "JCR", "InCites"]
+    "tags": [
+      "引文索引",
+      "SCI",
+      "SSCI",
+      "影响因子",
+      "ESI",
+      "JCR",
+      "InCites"
+    ]
   },
   "scopus": {
     "canonical": "Scopus",
-    "aliases": ["Scopus", "爱思唯尔引文库"],
-    "strict_tokens": ["scopus"],
+    "aliases": [
+      "Scopus",
+      "爱思唯尔引文库"
+    ],
+    "strict_tokens": [
+      "scopus"
+    ],
     "subjects": "综合;自然科学;工程技术;医学;社会科学",
     "resource_type": "文摘索引;引文数据库",
     "carsi_hint": true,
-    "tags": ["引文索引", "科研评价", "跨学科检索"]
+    "tags": [
+      "引文索引",
+      "科研评价",
+      "跨学科检索"
+    ]
   },
   "scival": {
     "canonical": "SciVal",
-    "aliases": ["SciVal", "爱思唯尔科研分析平台"],
-    "strict_tokens": ["scival"],
+    "aliases": [
+      "SciVal",
+      "爱思唯尔科研分析平台"
+    ],
+    "strict_tokens": [
+      "scival"
+    ],
     "subjects": "综合;学科评价",
     "resource_type": "科研分析评价工具",
     "carsi_hint": false,
-    "tags": ["科研评价", "学科对标", "文献计量"]
+    "tags": [
+      "科研评价",
+      "学科对标",
+      "文献计量"
+    ]
   },
   "sciencedirect": {
     "canonical": "Elsevier ScienceDirect",
-    "aliases": ["ScienceDirect", "Elsevier", "SD", "爱思唯尔", "Elsevier SD"],
-    "strict_tokens": ["sciencedirect"],
+    "aliases": [
+      "ScienceDirect",
+      "Elsevier",
+      "SD",
+      "爱思唯尔",
+      "Elsevier SD"
+    ],
+    "strict_tokens": [
+      "sciencedirect"
+    ],
     "subjects": "化学;材料科学;临床医学;生命科学;工程技术;社会科学",
     "resource_type": "全文期刊;电子图书",
     "carsi_hint": true,
-    "tags": ["外文全文期刊", "理工医", "化学", "材料", "生命科学"]
+    "tags": [
+      "外文全文期刊",
+      "理工医",
+      "化学",
+      "材料",
+      "生命科学"
+    ]
   },
   "springer": {
     "canonical": "SpringerLink",
-    "aliases": ["Springer", "SpringerLink", "Springer Nature", "施普林格"],
-    "strict_tokens": ["springerlink", "springernature", "施普林格"],
+    "aliases": [
+      "Springer",
+      "SpringerLink",
+      "Springer Nature",
+      "施普林格"
+    ],
+    "strict_tokens": [
+      "springerlink",
+      "springernature",
+      "施普林格"
+    ],
     "subjects": "综合;化学;材料科学;临床医学;数学;计算机科学;工程技术",
     "resource_type": "全文期刊;电子图书;实验方案",
     "carsi_hint": true,
-    "tags": ["外文期刊", "电子图书", "自然科学", "工程", "医学"]
+    "tags": [
+      "外文期刊",
+      "电子图书",
+      "自然科学",
+      "工程",
+      "医学"
+    ]
   },
   "nature": {
     "canonical": "Nature",
-    "aliases": ["Nature", "自然杂志", "Nature系列期刊"],
-    "strict_tokens": ["nature"],
+    "aliases": [
+      "Nature",
+      "自然杂志",
+      "Nature系列期刊"
+    ],
+    "strict_tokens": [
+      "nature"
+    ],
     "subjects": "自然科学;化学;材料科学;生命科学;临床医学;物理学",
     "resource_type": "顶级全文期刊",
     "carsi_hint": true,
-    "tags": ["顶刊", "自然科学", "生命科学", "化学材料"]
+    "tags": [
+      "顶刊",
+      "自然科学",
+      "生命科学",
+      "化学材料"
+    ]
   },
   "science": {
     "canonical": "Science online",
-    "aliases": ["Science", "Science Online", "AAAS", "科学杂志"],
-    "strict_tokens": ["scienceonline", "scienceorg"],
+    "aliases": [
+      "Science",
+      "Science Online",
+      "AAAS",
+      "科学杂志"
+    ],
+    "strict_tokens": [
+      "scienceonline",
+      "scienceorg"
+    ],
     "subjects": "自然科学;生命科学;化学;材料科学;物理学",
     "resource_type": "顶级全文期刊",
     "carsi_hint": true,
-    "tags": ["顶刊", "自然科学", "跨学科前沿"]
+    "tags": [
+      "顶刊",
+      "自然科学",
+      "跨学科前沿"
+    ]
   },
   "cell": {
     "canonical": "Cell Press（细胞出版社）",
-    "aliases": ["Cell", "Cell Press", "细胞出版社"],
-    "strict_tokens": ["cellpress", "细胞出版社"],
+    "aliases": [
+      "Cell",
+      "Cell Press",
+      "细胞出版社"
+    ],
+    "strict_tokens": [
+      "cellpress",
+      "细胞出版社"
+    ],
     "subjects": "生命科学;临床医学;化学;材料科学",
     "resource_type": "顶级全文期刊",
     "carsi_hint": true,
-    "tags": ["顶刊", "生命科学", "医学", "Chem", "Matter", "Joule"]
+    "tags": [
+      "顶刊",
+      "生命科学",
+      "医学",
+      "Chem",
+      "Matter",
+      "Joule"
+    ]
   },
   "lancet": {
     "canonical": "The Lancet（柳叶刀）",
-    "aliases": ["The Lancet", "Lancet", "柳叶刀"],
-    "strict_tokens": ["thelancet", "柳叶刀"],
+    "aliases": [
+      "The Lancet",
+      "Lancet",
+      "柳叶刀"
+    ],
+    "strict_tokens": [
+      "thelancet",
+      "柳叶刀"
+    ],
     "subjects": "临床医学;公共卫生",
     "resource_type": "顶级医学全文期刊",
     "carsi_hint": true,
-    "tags": ["顶刊", "临床医学", "公共卫生", "循证医学"]
+    "tags": [
+      "顶刊",
+      "临床医学",
+      "公共卫生",
+      "循证医学"
+    ]
   },
   "nejm": {
     "canonical": "NEJM新英格兰医学期刊",
-    "aliases": ["NEJM", "New England Journal of Medicine", "新英格兰医学杂志"],
-    "strict_tokens": ["nejm", "新英格兰医学"],
+    "aliases": [
+      "NEJM",
+      "New England Journal of Medicine",
+      "新英格兰医学杂志"
+    ],
+    "strict_tokens": [
+      "nejm",
+      "新英格兰医学"
+    ],
     "subjects": "临床医学;公共卫生",
     "resource_type": "顶级医学全文期刊",
     "carsi_hint": true,
-    "tags": ["顶刊", "临床医学", "随机对照试验", "病例报告"]
+    "tags": [
+      "顶刊",
+      "临床医学",
+      "随机对照试验",
+      "病例报告"
+    ]
   },
   "wiley": {
     "canonical": "Wiley Online Library",
-    "aliases": ["Wiley", "Wiley Online Library", "约翰威立"],
-    "strict_tokens": ["wileyonlinelibrary", "wileyonlinejournals", "约翰威立"],
+    "aliases": [
+      "Wiley",
+      "Wiley Online Library",
+      "约翰威立"
+    ],
+    "strict_tokens": [
+      "wileyonlinelibrary",
+      "wileyonlinejournals",
+      "约翰威立"
+    ],
     "subjects": "化学;材料科学;生命科学;临床医学;商科管理",
     "resource_type": "全文期刊;电子图书",
     "carsi_hint": true,
-    "tags": ["外文期刊", "化学", "材料", "生命科学", "社会科学"]
+    "tags": [
+      "外文期刊",
+      "化学",
+      "材料",
+      "生命科学",
+      "社会科学"
+    ]
   },
   "acs": {
     "canonical": "ACS（美国化学学会）",
-    "aliases": ["ACS", "American Chemical Society", "美国化学会", "美国化学学会"],
-    "strict_tokens": ["美国化学学会", "americanchemicalsociety", "pubsacsorg"],
+    "aliases": [
+      "ACS",
+      "American Chemical Society",
+      "美国化学会",
+      "美国化学学会"
+    ],
+    "strict_tokens": [
+      "美国化学学会",
+      "americanchemicalsociety",
+      "pubsacsorg"
+    ],
     "subjects": "化学;材料科学;化学工程;药学",
     "resource_type": "全文期刊",
     "carsi_hint": true,
-    "tags": ["化学", "材料", "化工", "JACS", "外文全文期刊"]
+    "tags": [
+      "化学",
+      "材料",
+      "化工",
+      "JACS",
+      "外文全文期刊"
+    ]
   },
   "rsc": {
     "canonical": "RSC Journals（英国皇家化学学会）",
-    "aliases": ["RSC", "Royal Society of Chemistry", "英国皇家化学会", "英国皇家化学学会"],
-    "strict_tokens": ["rscjournals", "英国皇家化学学会", "royalsocietyofchemistry"],
+    "aliases": [
+      "RSC",
+      "Royal Society of Chemistry",
+      "英国皇家化学会",
+      "英国皇家化学学会"
+    ],
+    "strict_tokens": [
+      "rscjournals",
+      "英国皇家化学学会",
+      "royalsocietyofchemistry"
+    ],
     "subjects": "化学;材料科学;能源;化学工程",
     "resource_type": "全文期刊",
     "carsi_hint": true,
-    "tags": ["化学", "材料", "能源", "外文全文期刊"]
+    "tags": [
+      "化学",
+      "材料",
+      "能源",
+      "外文全文期刊"
+    ]
   },
   "scifinder": {
     "canonical": "CAS SciFinder Discovery Platform（Academic）",
-    "aliases": ["SciFinder", "SciFinder-n", "CAS", "Chemical Abstracts", "化学文摘"],
-    "strict_tokens": ["scifinder", "chemicalabstracts"],
+    "aliases": [
+      "SciFinder",
+      "SciFinder-n",
+      "CAS",
+      "Chemical Abstracts",
+      "化学文摘"
+    ],
+    "strict_tokens": [
+      "scifinder",
+      "chemicalabstracts"
+    ],
     "subjects": "化学;材料科学;药学;化学工程;生命科学",
     "resource_type": "化学物质与反应;文摘索引;专利",
     "carsi_hint": false,
-    "tags": ["化学结构式", "化学反应", "CAS号", "药学", "材料科学", "专利"]
+    "tags": [
+      "化学结构式",
+      "化学反应",
+      "CAS号",
+      "药学",
+      "材料科学",
+      "专利"
+    ]
   },
   "icdd": {
     "canonical": "ICDD-PDF数据库和JADE分析工具",
-    "aliases": ["ICDD", "PDF卡片", "JADE", "XRD", "粉末衍射数据库"],
-    "strict_tokens": ["icddpdf", "jade分析工具"],
+    "aliases": [
+      "ICDD",
+      "PDF卡片",
+      "JADE",
+      "XRD",
+      "粉末衍射数据库"
+    ],
+    "strict_tokens": [
+      "icddpdf",
+      "jade分析工具"
+    ],
     "subjects": "材料科学;化学;物理学;地质学",
     "resource_type": "数值事实;谱图与晶体衍射数据",
     "carsi_hint": false,
-    "tags": ["XRD", "物相分析", "粉末衍射", "晶体结构", "材料表征"]
+    "tags": [
+      "XRD",
+      "物相分析",
+      "粉末衍射",
+      "晶体结构",
+      "材料表征"
+    ]
   },
   "ieee": {
     "canonical": "IEEE Electronic Library",
-    "aliases": ["IEEE", "IEEE Xplore", "IEL", "IEEE Electronic Library", "电气电子工程师学会"],
-    "strict_tokens": ["ieeexplore", "ieeeelectroniclibrary", "ieeeietelectroniclibrary"],
+    "aliases": [
+      "IEEE",
+      "IEEE Xplore",
+      "IEL",
+      "IEEE Electronic Library",
+      "电气电子工程师学会"
+    ],
+    "strict_tokens": [
+      "ieeexplore",
+      "ieeeelectroniclibrary",
+      "ieeeietelectroniclibrary"
+    ],
     "subjects": "计算机科学;电子信息;通信工程;自动化;电气工程",
     "resource_type": "全文期刊;会议论文;技术标准",
     "carsi_hint": true,
-    "tags": ["计算机", "电子电气", "通信", "会议论文", "技术标准"]
+    "tags": [
+      "计算机",
+      "电子电气",
+      "通信",
+      "会议论文",
+      "技术标准"
+    ]
   },
   "acm": {
     "canonical": "ACM Digital Library（美国计算机协会）",
-    "aliases": ["ACM", "ACM DL", "ACM Digital Library", "美国计算机协会"],
-    "strict_tokens": ["acmdigitallibrary", "美国计算机协会"],
+    "aliases": [
+      "ACM",
+      "ACM DL",
+      "ACM Digital Library",
+      "美国计算机协会"
+    ],
+    "strict_tokens": [
+      "acmdigitallibrary",
+      "美国计算机协会"
+    ],
     "subjects": "计算机科学;人工智能;软件工程;信息系统",
     "resource_type": "全文期刊;顶级会议论文集",
     "carsi_hint": true,
-    "tags": ["计算机", "人工智能", "会议论文", "软件工程"]
+    "tags": [
+      "计算机",
+      "人工智能",
+      "会议论文",
+      "软件工程"
+    ]
   },
   "ei": {
     "canonical": "Engineering Village Compendex（EI工程索引数据库）",
-    "aliases": ["EI", "EI Compendex", "Engineering Village", "工程索引"],
-    "strict_tokens": ["engineeringvillage", "eicompendex", "compendex"],
+    "aliases": [
+      "EI",
+      "EI Compendex",
+      "Engineering Village",
+      "工程索引"
+    ],
+    "strict_tokens": [
+      "engineeringvillage",
+      "eicompendex",
+      "compendex"
+    ],
     "subjects": "工程技术;化工;材料科学;水利土木;机械;计算机科学",
     "resource_type": "文摘索引",
     "carsi_hint": true,
-    "tags": ["工程索引", "土木水利", "化工", "材料", "计算机"]
+    "tags": [
+      "工程索引",
+      "土木水利",
+      "化工",
+      "材料",
+      "计算机"
+    ]
   },
   "asce": {
     "canonical": "ASCE Library（美国土木工程师学会）",
-    "aliases": ["ASCE", "ASCE Library", "美国土木工程师学会"],
-    "strict_tokens": ["ascelibrary", "美国土木工程师学会"],
+    "aliases": [
+      "ASCE",
+      "ASCE Library",
+      "美国土木工程师学会"
+    ],
+    "strict_tokens": [
+      "ascelibrary",
+      "美国土木工程师学会"
+    ],
     "subjects": "土木工程;水利工程;建筑工程;交通工程",
     "resource_type": "全文期刊;会议论文;技术标准",
     "carsi_hint": true,
-    "tags": ["土木工程", "水利工程", "结构工程", "岩土工程"]
+    "tags": [
+      "土木工程",
+      "水利工程",
+      "结构工程",
+      "岩土工程"
+    ]
   },
   "asme": {
     "canonical": "ASME（美国机械工程师学会）",
-    "aliases": ["ASME", "美国机械工程师学会"],
-    "strict_tokens": ["美国机械工程师学会", "asmedigitalcollection"],
+    "aliases": [
+      "ASME",
+      "美国机械工程师学会"
+    ],
+    "strict_tokens": [
+      "美国机械工程师学会",
+      "asmedigitalcollection"
+    ],
     "subjects": "机械工程;能源动力;制造工程;力学",
     "resource_type": "全文期刊;会议论文",
     "carsi_hint": true,
-    "tags": ["机械工程", "能源动力", "热力学"]
+    "tags": [
+      "机械工程",
+      "能源动力",
+      "热力学"
+    ]
   },
   "aip": {
     "canonical": "AIP（美国物理联合会）",
-    "aliases": ["AIP", "American Institute of Physics", "美国物理联合会"],
-    "strict_tokens": ["美国物理联合会", "aipscitation"],
+    "aliases": [
+      "AIP",
+      "American Institute of Physics",
+      "美国物理联合会"
+    ],
+    "strict_tokens": [
+      "美国物理联合会",
+      "aipscitation"
+    ],
     "subjects": "物理学;材料科学;光学;化学物理",
     "resource_type": "全文期刊",
     "carsi_hint": true,
-    "tags": ["物理学", "应用物理", "光学", "材料"]
+    "tags": [
+      "物理学",
+      "应用物理",
+      "光学",
+      "材料"
+    ]
   },
   "aps": {
     "canonical": "APS（美国物理学会）",
-    "aliases": ["APS", "Physical Review", "PRL", "美国物理学会"],
-    "strict_tokens": ["美国物理学会", "journalsapsorg"],
+    "aliases": [
+      "APS",
+      "Physical Review",
+      "PRL",
+      "美国物理学会"
+    ],
+    "strict_tokens": [
+      "美国物理学会",
+      "journalsapsorg"
+    ],
     "subjects": "物理学;凝聚态物理;高能物理;材料物理",
     "resource_type": "全文期刊",
     "carsi_hint": true,
-    "tags": ["物理学", "PRL", "Physical Review"]
+    "tags": [
+      "物理学",
+      "PRL",
+      "Physical Review"
+    ]
   },
   "iop": {
     "canonical": "IOP数据库",
-    "aliases": ["IOP", "IOPscience", "英国物理学会"],
-    "strict_tokens": ["iop数据库", "ioppublishing"],
+    "aliases": [
+      "IOP",
+      "IOPscience",
+      "英国物理学会"
+    ],
+    "strict_tokens": [
+      "iop数据库",
+      "ioppublishing"
+    ],
     "subjects": "物理学;材料科学;光学;天文学",
     "resource_type": "全文期刊",
     "carsi_hint": true,
-    "tags": ["物理学", "材料科学", "工程物理"]
+    "tags": [
+      "物理学",
+      "材料科学",
+      "工程物理"
+    ]
   },
   "mathscinet": {
     "canonical": "MathSciNet（美国数学评论）",
-    "aliases": ["MathSciNet", "美国数学评论", "AMS MathSciNet"],
-    "strict_tokens": ["mathscinet", "美国数学评论"],
+    "aliases": [
+      "MathSciNet",
+      "美国数学评论",
+      "AMS MathSciNet"
+    ],
+    "strict_tokens": [
+      "mathscinet",
+      "美国数学评论"
+    ],
     "subjects": "数学;统计学;应用数学",
     "resource_type": "文摘索引;数学评论",
     "carsi_hint": false,
-    "tags": ["数学", "数学评论", "文献检索"]
+    "tags": [
+      "数学",
+      "数学评论",
+      "文献检索"
+    ]
   },
   "pubmed_local": {
     "canonical": "PubMed本地检索系统",
-    "aliases": ["PubMed本地检索系统", "PubMed本地", "PubMed", "MEDLINE"],
-    "strict_tokens": ["pubmed本地检索系统"],
+    "aliases": [
+      "PubMed本地检索系统",
+      "PubMed本地",
+      "PubMed",
+      "MEDLINE"
+    ],
+    "strict_tokens": [
+      "pubmed本地检索系统"
+    ],
     "subjects": "临床医学;基础医学;公共卫生;药学;生命科学",
     "resource_type": "文摘索引;医学文献",
     "carsi_hint": false,
-    "tags": ["临床医学", "基础医学", "公共卫生", "MeSH主题词", "生物医学"]
+    "tags": [
+      "临床医学",
+      "基础医学",
+      "公共卫生",
+      "MeSH主题词",
+      "生物医学"
+    ]
   },
   "pubmed_public": {
     "canonical": "PubMed",
-    "aliases": ["PubMed", "MEDLINE", "NCBI PubMed"],
-    "strict_tokens": ["pubmed"],
+    "aliases": [
+      "PubMed",
+      "MEDLINE",
+      "NCBI PubMed"
+    ],
+    "strict_tokens": [
+      "pubmed"
+    ],
     "subjects": "临床医学;基础医学;公共卫生;药学;生命科学",
     "resource_type": "文摘索引;医学文献",
     "carsi_hint": false,
-    "tags": ["临床医学", "基础医学", "公共卫生", "MeSH主题词", "生物医学"]
+    "tags": [
+      "临床医学",
+      "基础医学",
+      "公共卫生",
+      "MeSH主题词",
+      "生物医学"
+    ]
   },
   "sinomed": {
     "canonical": "SinoMed 中国生物医学文献服务系统（文摘版）",
-    "aliases": ["SinoMed", "CBM", "中国生物医学文献数据库", "中国生物医学文献服务系统"],
-    "strict_tokens": ["sinomed", "中国生物医学文献"],
+    "aliases": [
+      "SinoMed",
+      "CBM",
+      "中国生物医学文献数据库",
+      "中国生物医学文献服务系统"
+    ],
+    "strict_tokens": [
+      "sinomed",
+      "中国生物医学文献"
+    ],
     "subjects": "临床医学;基础医学;公共卫生;中医药学",
     "resource_type": "文摘索引;中文医学文献",
     "carsi_hint": false,
-    "tags": ["中文医学", "系统评价", "循证医学", "CBM"]
+    "tags": [
+      "中文医学",
+      "系统评价",
+      "循证医学",
+      "CBM"
+    ]
   },
   "yiigle": {
     "canonical": "中华医学期刊全文数据库",
-    "aliases": ["中华医学期刊", "中华医学会期刊", "Yiigle"],
-    "strict_tokens": ["中华医学期刊", "yiigle"],
+    "aliases": [
+      "中华医学期刊",
+      "中华医学会期刊",
+      "Yiigle"
+    ],
+    "strict_tokens": [
+      "中华医学期刊",
+      "yiigle"
+    ],
     "subjects": "临床医学;公共卫生;护理学;药学",
     "resource_type": "医学全文期刊;临床指南",
     "carsi_hint": false,
-    "tags": ["中华系列期刊", "临床指南", "专家共识", "中文医学全文"]
+    "tags": [
+      "中华系列期刊",
+      "临床指南",
+      "专家共识",
+      "中文医学全文"
+    ]
   },
   "ovid_lww": {
     "canonical": "OVID LWW全文期刊",
-    "aliases": ["OVID", "LWW", "Wolters Kluwer", "OVID LWW"],
-    "strict_tokens": ["ovidlww", "lww全文期刊"],
+    "aliases": [
+      "OVID",
+      "LWW",
+      "Wolters Kluwer",
+      "OVID LWW"
+    ],
+    "strict_tokens": [
+      "ovidlww",
+      "lww全文期刊"
+    ],
     "subjects": "临床医学;护理学;药学;公共卫生",
     "resource_type": "外文医学全文期刊",
     "carsi_hint": false,
-    "tags": ["临床医学", "护理学", "LWW期刊"]
+    "tags": [
+      "临床医学",
+      "护理学",
+      "LWW期刊"
+    ]
   },
   "ebsco": {
     "canonical": "EBSCO数据库平台",
-    "aliases": ["EBSCO", "EBSCOhost", "ASP", "BSP", "EconLit"],
-    "strict_tokens": ["ebsco", "ebscohost"],
+    "aliases": [
+      "EBSCO",
+      "EBSCOhost",
+      "ASP",
+      "BSP",
+      "EconLit"
+    ],
+    "strict_tokens": [
+      "ebsco",
+      "ebscohost"
+    ],
     "subjects": "综合;经济学;管理学;社会科学;人文学科",
     "resource_type": "全文期刊;综合学术数据库",
     "carsi_hint": true,
-    "tags": ["商业管理", "经济学", "综合学科", "外文全文"]
+    "tags": [
+      "商业管理",
+      "经济学",
+      "综合学科",
+      "外文全文"
+    ]
   },
   "emerald": {
     "canonical": "Emerald（管理学全文期刊库）",
-    "aliases": ["Emerald", "爱墨瑞得"],
-    "strict_tokens": ["emerald"],
+    "aliases": [
+      "Emerald",
+      "爱墨瑞得"
+    ],
+    "strict_tokens": [
+      "emerald"
+    ],
     "subjects": "管理学;经济学;图书馆情报学;工程管理",
     "resource_type": "全文期刊",
     "carsi_hint": true,
-    "tags": ["管理学", "商科", "图情档案", "外文期刊"]
+    "tags": [
+      "管理学",
+      "商科",
+      "图情档案",
+      "外文期刊"
+    ]
   },
   "jstor": {
     "canonical": "JSTOR（电子过刊）",
-    "aliases": ["JSTOR", "西文过刊全文库"],
-    "strict_tokens": ["jstor"],
+    "aliases": [
+      "JSTOR",
+      "西文过刊全文库"
+    ],
+    "strict_tokens": [
+      "jstor"
+    ],
     "subjects": "人文社会科学;历史学;经济学;政治学;文学",
     "resource_type": "全文过刊",
     "carsi_hint": true,
-    "tags": ["人文社科", "历史回溯期刊", "经典论文"]
+    "tags": [
+      "人文社科",
+      "历史回溯期刊",
+      "经典论文"
+    ]
   },
   "oxford": {
     "canonical": "Oxford Journals Collections（牛津期刊现刊库）",
-    "aliases": ["Oxford", "OUP", "Oxford Journals", "牛津大学出版社"],
-    "strict_tokens": ["oxfordjournals", "牛津期刊"],
+    "aliases": [
+      "Oxford",
+      "OUP",
+      "Oxford Journals",
+      "牛津大学出版社"
+    ],
+    "strict_tokens": [
+      "oxfordjournals",
+      "牛津期刊"
+    ],
     "subjects": "综合;生命科学;医学;人文社科;法学;经济学",
     "resource_type": "全文期刊",
     "carsi_hint": true,
-    "tags": ["牛津期刊", "外文期刊", "人文社科", "生命科学"]
+    "tags": [
+      "牛津期刊",
+      "外文期刊",
+      "人文社科",
+      "生命科学"
+    ]
   },
   "sage": {
     "canonical": "SAGE Journals（回溯期刊）",
-    "aliases": ["SAGE", "SAGE Journals"],
-    "strict_tokens": ["sagejournals"],
+    "aliases": [
+      "SAGE",
+      "SAGE Journals"
+    ],
+    "strict_tokens": [
+      "sagejournals"
+    ],
     "subjects": "社会科学;传播学;教育学;管理学;医学",
     "resource_type": "回溯全文期刊",
     "carsi_hint": true,
-    "tags": ["社会科学", "回溯期刊", "外文期刊"]
+    "tags": [
+      "社会科学",
+      "回溯期刊",
+      "外文期刊"
+    ]
   },
   "pqdt": {
     "canonical": "PQDT学位论文全文库",
-    "aliases": ["ProQuest", "PQDT", "ProQuest Dissertations", "外文学位论文"],
-    "strict_tokens": ["pqdt学位论文", "pqdtcn"],
+    "aliases": [
+      "ProQuest",
+      "PQDT",
+      "ProQuest Dissertations",
+      "外文学位论文"
+    ],
+    "strict_tokens": [
+      "pqdt学位论文",
+      "pqdtcn"
+    ],
     "subjects": "综合;理工农医;人文社科",
     "resource_type": "外文学位论文全文",
     "carsi_hint": false,
-    "tags": ["外文学位论文", "博硕士论文"]
+    "tags": [
+      "外文学位论文",
+      "博硕士论文"
+    ]
   },
   "proquest_ai": {
     "canonical": "ProQuest博硕论文文摘库：科学与工程专辑",
-    "aliases": ["ProQuest", "PQDT文摘", "PQDT SciEng"],
-    "strict_tokens": ["proquest博硕论文文摘"],
+    "aliases": [
+      "ProQuest",
+      "PQDT文摘",
+      "PQDT SciEng"
+    ],
+    "strict_tokens": [
+      "proquest博硕论文文摘"
+    ],
     "subjects": "自然科学;工程技术",
     "resource_type": "外文学位论文文摘",
     "carsi_hint": true,
-    "tags": ["外文学位论文", "理工科", "文摘索引"]
+    "tags": [
+      "外文学位论文",
+      "理工科",
+      "文摘索引"
+    ]
   },
   "patyee": {
     "canonical": "壹专利数据库",
-    "aliases": ["壹专利", "Patyee", "奥凯壹专利"],
-    "strict_tokens": ["壹专利", "patyee"],
+    "aliases": [
+      "壹专利",
+      "Patyee",
+      "奥凯壹专利"
+    ],
+    "strict_tokens": [
+      "壹专利",
+      "patyee"
+    ],
     "subjects": "工程技术;化学;材料科学;知识产权",
     "resource_type": "专利检索与分析",
     "carsi_hint": false,
-    "tags": ["专利检索", "专利分析", "知识产权", "IPC分类"]
+    "tags": [
+      "专利检索",
+      "专利分析",
+      "知识产权",
+      "IPC分类"
+    ]
   },
   "cnipa": {
     "canonical": "国家知识产权局专利检索及分析系统",
-    "aliases": ["国家知识产权局", "CNIPA", "中国专利检索"],
-    "strict_tokens": ["国家知识产权局专利检索"],
+    "aliases": [
+      "国家知识产权局",
+      "CNIPA",
+      "中国专利检索"
+    ],
+    "strict_tokens": [
+      "国家知识产权局专利检索"
+    ],
     "subjects": "工程技术;知识产权;全学科专利",
     "resource_type": "官方专利检索",
     "carsi_hint": false,
-    "tags": ["中国专利", "法律状态", "官方专利库"]
+    "tags": [
+      "中国专利",
+      "法律状态",
+      "官方专利库"
+    ]
   },
   "local_history": {
     "canonical": "中国地方历史文献数据库",
-    "aliases": ["地方历史文献", "中原地方文献"],
-    "strict_tokens": ["中国地方历史文献数据库"],
+    "aliases": [
+      "地方历史文献",
+      "中原地方文献"
+    ],
+    "strict_tokens": [
+      "中国地方历史文献数据库"
+    ],
     "subjects": "历史学;考古学;地方志;中原文化",
     "resource_type": "地方历史文献;特色库",
     "carsi_hint": false,
-    "tags": ["地方史料", "中原历史", "历史文献"]
+    "tags": [
+      "地方史料",
+      "中原历史",
+      "历史文献"
+    ]
   },
   "fangzhi": {
     "canonical": "中国数字方志库",
-    "aliases": ["数字方志库", "中国方志库", "地方志"],
-    "strict_tokens": ["中国数字方志库"],
+    "aliases": [
+      "数字方志库",
+      "中国方志库",
+      "地方志"
+    ],
+    "strict_tokens": [
+      "中国数字方志库"
+    ],
     "subjects": "历史学;地理学;考古学;地方志",
     "resource_type": "古籍方志",
     "carsi_hint": false,
-    "tags": ["地方志", "河南方志", "历史地理", "古籍"]
+    "tags": [
+      "地方志",
+      "河南方志",
+      "历史地理",
+      "古籍"
+    ]
   },
   "guji_zhonghua": {
     "canonical": "中华经典古籍库",
-    "aliases": ["中华经典古籍库", "中华书局古籍库"],
-    "strict_tokens": ["中华经典古籍库"],
+    "aliases": [
+      "中华经典古籍库",
+      "中华书局古籍库"
+    ],
+    "strict_tokens": [
+      "中华经典古籍库"
+    ],
     "subjects": "历史学;中国语言文学;哲学;考古学",
     "resource_type": "古籍整理点校全文",
     "carsi_hint": false,
-    "tags": ["古籍", "点校本", "二十四史", "经史子集"]
+    "tags": [
+      "古籍",
+      "点校本",
+      "二十四史",
+      "经史子集"
+    ]
   },
   "guji_erudition": {
     "canonical": "爱如生基本古籍库",
-    "aliases": ["爱如生", "中国基本古籍库", "爱如生古籍库"],
-    "strict_tokens": ["爱如生基本古籍库"],
+    "aliases": [
+      "爱如生",
+      "中国基本古籍库",
+      "爱如生古籍库"
+    ],
+    "strict_tokens": [
+      "爱如生基本古籍库"
+    ],
     "subjects": "历史学;中国语言文学;哲学",
     "resource_type": "大型古籍全文影像与录文",
     "carsi_hint": false,
-    "tags": ["古籍", "原版影像", "全文检索"]
+    "tags": [
+      "古籍",
+      "原版影像",
+      "全文检索"
+    ]
   },
   "guji_stone": {
     "canonical": "中国历代石刻史料汇编",
-    "aliases": ["石刻史料", "碑刻拓片", "历代石刻"],
-    "strict_tokens": ["中国历代石刻史料汇编"],
+    "aliases": [
+      "石刻史料",
+      "碑刻拓片",
+      "历代石刻"
+    ],
+    "strict_tokens": [
+      "中国历代石刻史料汇编"
+    ],
     "subjects": "历史学;考古学;金石学",
     "resource_type": "石刻碑志史料",
     "carsi_hint": false,
-    "tags": ["石刻", "碑志", "考古", "金石学", "中原史料"]
+    "tags": [
+      "石刻",
+      "碑志",
+      "考古",
+      "金石学",
+      "中原史料"
+    ]
   },
   "minguo_books": {
     "canonical": "民国图书数据库",
-    "aliases": ["民国图书", "民国时期文献"],
-    "strict_tokens": ["民国图书数据库"],
+    "aliases": [
+      "民国图书",
+      "民国时期文献"
+    ],
+    "strict_tokens": [
+      "民国图书数据库"
+    ],
     "subjects": "历史学;中国近现代史;社会科学;文学",
     "resource_type": "民国图书全文影像",
     "carsi_hint": false,
-    "tags": ["民国文献", "近现代史", "历史图书"]
+    "tags": [
+      "民国文献",
+      "近现代史",
+      "历史图书"
+    ]
   },
   "wanqing_minguo": {
     "canonical": "晚清民国期刊全文数据库",
-    "aliases": ["全国报刊索引", "晚清期刊", "民国期刊"],
-    "strict_tokens": ["晚清民国期刊全文数据库"],
+    "aliases": [
+      "全国报刊索引",
+      "晚清期刊",
+      "民国期刊"
+    ],
+    "strict_tokens": [
+      "晚清民国期刊全文数据库"
+    ],
     "subjects": "历史学;新闻传播学;中国近现代史;文学",
     "resource_type": "晚清民国报刊全文",
     "carsi_hint": false,
-    "tags": ["晚清报刊", "民国期刊", "近现代史"]
+    "tags": [
+      "晚清报刊",
+      "民国期刊",
+      "近现代史"
+    ]
   },
   "pubchem": {
     "canonical": "PubChem",
-    "aliases": ["PubChem", "NCBI PubChem"],
-    "strict_tokens": ["pubchem"],
+    "aliases": [
+      "PubChem",
+      "NCBI PubChem"
+    ],
+    "strict_tokens": [
+      "pubchem"
+    ],
     "subjects": "化学;药学;生物化学;材料科学",
     "resource_type": "开放化学物质与生物活性库",
     "carsi_hint": false,
-    "tags": ["化学结构", "SMILES", "理化性质", "开放数据"]
+    "tags": [
+      "化学结构",
+      "SMILES",
+      "理化性质",
+      "开放数据"
+    ]
   },
   "pmc": {
     "canonical": "PMC (PubMed Central)",
-    "aliases": ["PMC", "PubMed Central"],
-    "strict_tokens": ["pubmedcentral"],
+    "aliases": [
+      "PMC",
+      "PubMed Central"
+    ],
+    "strict_tokens": [
+      "pubmedcentral"
+    ],
     "subjects": "临床医学;生命科学;公共卫生",
     "resource_type": "开放获取生物医学全文库",
     "carsi_hint": false,
-    "tags": ["OA全文", "生物医学", "PubMed全文"]
+    "tags": [
+      "OA全文",
+      "生物医学",
+      "PubMed全文"
+    ]
   },
   "doaj": {
     "canonical": "DOAJ（Directory of Open Access Journals）",
-    "aliases": ["DOAJ", "开放获取期刊目录"],
-    "strict_tokens": ["doaj", "directoryofopenaccessjournals"],
+    "aliases": [
+      "DOAJ",
+      "开放获取期刊目录"
+    ],
+    "strict_tokens": [
+      "doaj",
+      "directoryofopenaccessjournals"
+    ],
     "subjects": "综合;全学科",
     "resource_type": "开放获取期刊目录",
     "carsi_hint": false,
-    "tags": ["开放获取", "OA期刊", "免费全文"]
+    "tags": [
+      "开放获取",
+      "OA期刊",
+      "免费全文"
+    ]
   },
   "plos": {
     "canonical": "PLoS（公共科学图书馆）",
-    "aliases": ["PLOS", "PLoS", "PLOS ONE", "公共科学图书馆"],
-    "strict_tokens": ["公共科学图书馆", "plos"],
+    "aliases": [
+      "PLOS",
+      "PLoS",
+      "PLOS ONE",
+      "公共科学图书馆"
+    ],
+    "strict_tokens": [
+      "公共科学图书馆",
+      "plos"
+    ],
     "subjects": "生命科学;临床医学;计算生物学;综合",
     "resource_type": "开放获取期刊",
     "carsi_hint": false,
-    "tags": ["OA期刊", "生命科学", "PLOS ONE"]
+    "tags": [
+      "OA期刊",
+      "生命科学",
+      "PLOS ONE"
+    ]
   },
   "ams": {
     "canonical": "AMS（美国数学学会）",
-    "aliases": ["AMS", "American Mathematical Society", "美国数学学会"],
-    "strict_tokens": ["美国数学学会"],
+    "aliases": [
+      "AMS",
+      "American Mathematical Society",
+      "美国数学学会"
+    ],
+    "strict_tokens": [
+      "美国数学学会"
+    ],
     "subjects": "数学;应用数学",
     "resource_type": "全文期刊",
     "carsi_hint": false,
-    "tags": ["数学", "外文期刊"]
+    "tags": [
+      "数学",
+      "外文期刊"
+    ]
   },
   "worldbank": {
     "canonical": "the World Bank（世界银行报告）",
-    "aliases": ["World Bank", "世界银行", "WDI"],
-    "strict_tokens": ["theworldbank", "世界银行报告"],
+    "aliases": [
+      "World Bank",
+      "世界银行"
+    ],
+    "strict_tokens": [
+      "theworldbank",
+      "世界银行报告"
+    ],
     "subjects": "经济学;国际发展;宏观统计",
     "resource_type": "国际宏观数据与报告",
     "carsi_hint": false,
-    "tags": ["跨国指标", "宏观经济", "开放数据"]
+    "tags": [
+      "世界银行报告",
+      "国际发展"
+    ]
   },
   "ssrn": {
     "canonical": "Social Science Research Network",
-    "aliases": ["SSRN", "社会科学研究网"],
-    "strict_tokens": ["socialscienceresearchnetwork"],
+    "aliases": [
+      "SSRN",
+      "社会科学研究网"
+    ],
+    "strict_tokens": [
+      "socialscienceresearchnetwork"
+    ],
     "subjects": "经济学;金融学;法学;管理学;社会科学",
     "resource_type": "工作论文与预印本",
     "carsi_hint": false,
-    "tags": ["工作论文", "预印本", "金融经济学", "法学"]
+    "tags": [
+      "工作论文",
+      "预印本",
+      "金融经济学",
+      "法学"
+    ]
   }
 }

@@ -21,6 +21,7 @@ XMU_REPLACEMENTS = (
     ('厦大馆藏', '{institution}馆藏'),
     ('厦大目录', '{institution}目录'),
     ('厦大', '{institution}'),
+    ('XMU', '{institution}'),
 )
 
 STATUS_PRIORITY = {
@@ -83,7 +84,10 @@ def scrub_institution_data(value):
             result.append(scrub_institution_data(item))
         return result
     if isinstance(value, dict):
-        return {k: scrub_institution_data(v) for k, v in value.items()}
+        result = {k: scrub_institution_data(v) for k, v in value.items()}
+        if result.get('url') == 'https://github.com/ElsevierDev/elsapy':
+            result['candidate_status'] = '上游仓库已归档，仅作历史参考，未实测'
+        return result
     return value
 
 
@@ -127,7 +131,7 @@ def zzu_priority_tool_entries(checked_on: str) -> list[dict]:
             'status': 'dedicated_tool',
             'checked_on': checked_on,
             'runtime_test': 'not_run',
-            'coverage': '覆盖生物医学、临床医学与公共卫生题录及摘要（MEDLINE/PubMed）；{institution}本地检索系统与全文链接权限需分别核验。',
+            'coverage': 'NCBI 公开服务可检索 PubMed 题录和 PMC 元数据。二者的记录范围和标识符不同，机构本地系统及全文权限需另行核验。',
             'api_prerequisites': 'NCBI E-utilities 公开免认证可用（限 3 req/s），申请免费 NCBI API Key 后提升至 10 req/s；批量抓取须遵守 NCBI 使用政策。',
             'candidates': [
                 {
@@ -248,19 +252,19 @@ def zzu_priority_tool_entries(checked_on: str) -> list[dict]:
             'checked_on': checked_on,
             'runtime_test': 'not_run',
             'coverage': '全球开放学术论文、作者、机构、期刊、概念主题与引文网络元数据（CC0）。',
-            'api_prerequisites': '免费开放 REST API，在请求头提供 mailto 进入 polite pool 可获更高配额；也提供完整月度快照。',
+            'api_prerequisites': '基础检索可匿名使用。游标翻页及较大规模获取请按官方认证文档配置 API Key，并核对当日额度。',
             'candidates': [
                 {
                     'name': 'OpenAlex REST API',
                     'kind': '官方 REST API',
-                    'url': 'https://docs.openalex.org/',
+                    'url': 'https://help.openalex.org/api/authentication/',
                     'scope': 'Works、Authors、Sources、Institutions、Topics 全字段过滤与分组聚合',
                     'operations': '全文/标题/DOI/ORCID/ROR 检索、引文关系与 group_by 统计',
                     'output': 'JSON',
-                    'batch': '支持 cursor 游标分页（单页最多 200 条）及官方 S3 快照',
-                    'auth': '免认证（建议附带 mailto 参数）',
+                    'batch': '支持 cursor 游标分页及官方快照，配额以最新文档为准',
+                    'auth': '基础检索可匿名，游标翻页需 API Key',
                     'candidate_status': '具公开依据，未实测',
-                    'evidence_urls': ['https://docs.openalex.org/'],
+                    'evidence_urls': ['https://help.openalex.org/api/authentication/'],
                 },
                 {
                     'name': 'pyalex',
@@ -272,7 +276,7 @@ def zzu_priority_tool_entries(checked_on: str) -> list[dict]:
                     'operations': '链式过滤、分页迭代与摘要倒排索引还原',
                     'output': 'Python dict / JSON',
                     'batch': '内置 paginate 游标迭代器',
-                    'auth': '配置 config.email',
+                    'auth': '按客户端版本配置 OpenAlex API Key，勿将密钥写入项目',
                     'candidate_status': '具公开依据，未实测',
                     'evidence_urls': ['https://github.com/J535D165/pyalex'],
                 },
@@ -425,9 +429,9 @@ def zzu_priority_tool_entries(checked_on: str) -> list[dict]:
         },
         {
             'kb_id': 'kb-world-bank-wdi',
-            'canonical_key': 'worldbank',
+            'canonical_key': None,
             'canonical_name': 'World Bank Indicators API v2',
-            'match_terms': ['ext-world-bank-wdi', 'the World Bank（世界银行报告）'],
+            'match_terms': ['ext-world-bank-wdi'],
             'status': 'dedicated_tool',
             'checked_on': checked_on,
             'runtime_test': 'not_run',
@@ -511,6 +515,8 @@ def build_kb(upstream_assets: Path | None, output: Path, checked_on: str) -> dic
             if not source:
                 continue
             title = source.get('title', '').strip()
+            if any(name in title for name, _ in XMU_REPLACEMENTS) or 'xmu.edu.cn' in str(row).lower().replace('library.xmu.edu.cn', ''):
+                continue  # A local repository or other institution-specific service cannot be transferred.
             ck = compact_key(title)
             if not ck or ck in seen_keys:
                 continue
@@ -567,7 +573,7 @@ def main():
     ap.add_argument(
         '--output',
         type=Path,
-        default=PIPELINE_DATA / 'tool_kb.json',
+        default=PIPELINE_DATA.parent / 'output' / 'tool_kb.json',
         help='输出的知识库 JSON 路径。',
     )
     ap.add_argument('--checked-on', default=date.today().isoformat(), help='核验日期 YYYY-MM-DD。')

@@ -6,11 +6,13 @@ from datetime import date
 import importlib.util
 import json
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import unquote
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +40,31 @@ def load_catalog_module():
 
 
 class TestAssetIntegrity(unittest.TestCase):
+    def test_official_metaersp_snapshot(self):
+        mod = load_catalog_module()
+        records = mod.library_catalog()
+        stats = mod.snapshot_meta()['metaersp']
+        self.assertEqual(stats['subject_filters'], 20)
+        self.assertEqual(stats['record_type_filters'], 25)
+        self.assertEqual(stats['descriptions'], 199)
+        self.assertEqual(stats['carsi'], 40)
+        self.assertEqual(stats['descriptions'], sum(bool(r.get('description')) for r in records))
+        self.assertEqual(stats['with_subjects'], sum(bool(r['metadata']['学科']) for r in records))
+        self.assertEqual(stats['with_record_types'], sum(bool(r['metadata']['类型']) for r in records))
+        self.assertEqual(stats['carsi'], sum(mod.supports_carsi(r) for r in records))
+        self.assertEqual(stats['trials'], sum(r['status'] == '试用' for r in records))
+        self.assertEqual(stats['self_built'], sum(r['status'] == '自建' for r in records))
+        credential = re.compile(r'(?<!\w)(?:loginpwd|loginname|password|passcode|accessid|code)\s*=', re.I)
+        for item in records:
+            access = item['access_assessment']
+            self.assertEqual(access['carsi_supported'], 'CARSI' in access['off_campus_methods'])
+            self.assertNotIn('综合资源', item['metadata']['类型'])
+            self.assertFalse(re.search(r'<(?:/?[a-zA-Z]+|!)', item.get('description', '')), item['id'])
+            self.assertFalse(credential.search(unquote(json.dumps(item, ensure_ascii=False))), item['id'])
+            for key in ('account_login', 'fields', 'export', 'api_permission'):
+                self.assertEqual(access[key], 'not_tested')
+        self.assertTrue(all(row['runtime_test'] == 'not_run' for row in mod.read_jsonl('tool_options.jsonl')))
+
     def test_no_xmu_leftovers_or_leaked_credentials_in_zzu_assets(self):
         forbidden = (
             'library.xmu.edu.cn',
@@ -96,6 +123,7 @@ class TestCatalogCLI(unittest.TestCase):
         self.assertEqual(data['library_total'], 200)
         self.assertEqual(data['external_total'], 14)
         self.assertGreaterEqual(data['carsi_supported_count'], 20)
+        self.assertEqual(data['carsi_supported_count'], data['snapshot']['metaersp']['carsi'])
         self.assertGreaterEqual(data['tool_survey_total'], 200)
 
         proc_p = run_cli('projects')

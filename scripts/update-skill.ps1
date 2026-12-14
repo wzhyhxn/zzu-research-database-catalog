@@ -76,8 +76,21 @@ if (-not $config -or $skills -eq [IO.Path]::GetPathRoot($skills).TrimEnd([char[]
     throw 'Choose a skills directory below a filesystem root.'
 }
 $target = Join-Path $skills $skillName
+if ($Local -and $target -eq [IO.Path]::GetFullPath((Join-Path $repo $skillPath))) {
+    throw 'The local source is already in the requested project. Choose a separate installation directory.'
+}
 $label = if ($Local) { 'local-working-tree' } else { $Version }
 if (-not $PSCmdlet.ShouldProcess($target, "Install $skillName ($label)")) { return }
+
+function Get-CatalogDigest([string] $FileName) {
+    # Windows PowerShell 5.1 may not autoload the Get-FileHash function.
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [System.IO.File]::OpenRead($FileName)
+        try { return [System.BitConverter]::ToString($sha.ComputeHash($stream)) }
+        finally { $stream.Dispose() }
+    } finally { $sha.Dispose() }
+}
 
 function Invoke-Git {
     & git @args
@@ -112,8 +125,15 @@ try {
         }
         Copy-Item -LiteralPath $localSource -Destination $newSkill -Recurse -Force
         # Remove any Python cache directories from staged copy
-        Get-ChildItem -LiteralPath $newSkill -Recurse -Directory -Filter '__pycache__' -ErrorAction SilentlyContinue |
-            Remove-Item -Recurse -Force
+        Get-ChildItem -LiteralPath $newSkill -Recurse -Directory -Filter '__pycache__' -Force |
+            ForEach-Object {
+                $cache = (Resolve-Path -LiteralPath $_.FullName).ProviderPath
+                if (-not $cache.StartsWith($newSkill + [IO.Path]::DirectorySeparatorChar) -or
+                    ($_.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    throw 'Unexpected cache path.'
+                }
+                Remove-Item -LiteralPath $cache -Recurse -Force
+            }
         if ((Test-Path -LiteralPath (Join-Path $repo '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
             $prevPref = $ErrorActionPreference
             $ErrorActionPreference = 'Continue'
@@ -150,7 +170,7 @@ try {
         $newSkill = Join-Path $extract $skillPath
     }
 
-    foreach ($relative in @('SKILL.md', 'scripts/catalog.py', 'assets/catalog.jsonl')) {
+    foreach ($relative in @('SKILL.md', 'scripts/catalog.py', 'assets/catalog.jsonl', 'assets/snapshot.json', 'references/data-model.md')) {
         if (-not (Test-Path -LiteralPath (Join-Path $newSkill $relative) -PathType Leaf)) {
             throw "Package is missing $relative."
         }
@@ -160,16 +180,24 @@ try {
     $incoming = @{ version = $label; commit = $commit }
     if (Test-Path -LiteralPath $target) {
         $incomingFiles = @(Get-ChildItem -LiteralPath $newSkill -Recurse -File -Force |
-            Where-Object { $_.Name -ne $marker })
+            Where-Object { $_.Name -ne $marker -and $_.FullName -notmatch '[\\/]__pycache__[\\/]|\.py[co]$' })
         $currentFiles = @(Get-ChildItem -LiteralPath $target -Recurse -File -Force |
-            Where-Object { $_.Name -ne $marker })
+            Where-Object { $_.Name -ne $marker -and $_.FullName -notmatch '[\\/]__pycache__[\\/]|\.py[co]$' })
         $changes = @($incomingFiles | Where-Object {
             $rel = $_.FullName.Substring($newSkill.Length + 1)
             $cur = Join-Path $target $rel
             -not (Test-Path -LiteralPath $cur -PathType Leaf) -or
-                (Get-FileHash -LiteralPath $cur).Hash -ne (Get-FileHash -LiteralPath $_.FullName).Hash
+                (Get-CatalogDigest $cur) -ne (Get-CatalogDigest $_.FullName)
         })
-        if (-not $changes.Count -and $incomingFiles.Count -eq $currentFiles.Count) {
+        $markerPath = Join-Path $target $marker
+        $sameVersion = $false
+        if (Test-Path -LiteralPath $markerPath -PathType Leaf) {
+            try {
+                $old = Get-Content -Raw -LiteralPath $markerPath -Encoding UTF8 | ConvertFrom-Json
+                $sameVersion = ($old.version -eq $label -and $old.commit -eq $commit)
+            } catch { $sameVersion = $false }
+        }
+        if ($sameVersion -and -not $changes.Count -and $incomingFiles.Count -eq $currentFiles.Count) {
             [pscustomobject]@{ version = $label; commit = $commit; installed = $target; backup = $null; changed = $false }
             return
         }

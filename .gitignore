@@ -22,3 +22,8 @@ pipeline/output/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local release archives and temporary writes
+*.zip
+*.tmp
+*.bak
